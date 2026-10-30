@@ -54,6 +54,15 @@ Content such as projects, experience, stack groups, links, CV paths, and 3D jour
 app/data/portfolio.ts
 ```
 
+## CV Source and Printing
+
+- Editable source: `public/cv/nicholas-fortune-cv.html`.
+- Browser preview while the local server is running: `http://localhost:3000/cv/nicholas-fortune-cv.html`. The HTML can also be opened directly without a server.
+- The preview uses a single-column light layout with charcoal text and dark teal accents. Its download toolbar is hidden when printing.
+- Print to `public/cv/nicholas-fortune-cv.pdf` with A4 paper size.
+- Disable browser headers and footers, and enable background graphics.
+- Check that the exported PDF has two pages with selectable text and no cut-off entries. HTML changes do not automatically regenerate the PDF.
+
 ## Local Development
 
 Install dependencies:

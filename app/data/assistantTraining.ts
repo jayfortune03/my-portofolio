@@ -57,7 +57,7 @@ export const websiteStructure: WebsiteStructure = {
     {
       name: "Projects",
       purpose:
-        "Highlights selected builds across public SSR websites, CRM, real estate operations, mobile QC, chat, and enterprise modules.",
+        "Highlights selected builds across sender dashboards, website migration, an ongoing Jastip revamp, CRM, real estate operations, mobile QC, chat, and enterprise modules.",
     },
     {
       name: "Stack",
@@ -102,6 +102,15 @@ export const websiteStructure: WebsiteStructure = {
 
 export const stackKnowledge: StackKnowledge[] = [
   {
+    name: "Agentic coding & Jira workflow",
+    category: "Architecture",
+    aliases: ["agentic coding", "agentic", "ai coding", "ai-assisted", "jira", "workflow"],
+    explanation:
+      "Nicholas uses agentic coding and Jira-based workflows in his engineering work. This describes his development process, not ownership of an AI model or NLP system.",
+    usedFor: ["AI-assisted coding", "Jira-based task tracking and engineering workflow"],
+    usedInProjects: ["Lion Parcel Sender Dashboard & Website", "Lion Parcel Jastip App Revamp"],
+  },
+  {
     name: "React",
     category: "Frontend",
     aliases: ["react", "reactjs", "react.js"],
@@ -112,7 +121,7 @@ export const stackKnowledge: StackKnowledge[] = [
       "Component-based frontend architecture",
       "Stateful operational workflows",
     ],
-    usedInProjects: ["HappyHomes CRM"],
+    usedInProjects: ["Lion Parcel Jastip App Revamp", "HappyHomes CRM"],
   },
   {
     name: "Next.js",
@@ -143,31 +152,31 @@ export const stackKnowledge: StackKnowledge[] = [
       "lionparcel",
     ],
     explanation:
-      "Nuxt 3 SSR is used by Nicholas for Lion Parcel's public website migration, where faster initial rendering, SEO, i18n, and content-heavy public pages matter.",
+      "Nuxt 3 SSR is used by Nicholas for Lion Parcel's sender-dashboard UI and selected-menu migration from a legacy Vue SPA, alongside localized website content, shipping-rate UI, and customer-support integrations.",
     usedFor: [
-      "Public website SSR migration",
-      "SEO-ready content and news pages",
-      "Localized Indonesia/Malaysia customer flows",
-      "Performance-focused frontend delivery",
+      "Sender-dashboard UI and selected-menu migration from Vue SPA to Nuxt SSR",
+      "Public content and localized i18n flows",
+      "Responsive Malaysia shipping rates and API-backed banners",
+      "Customer-support integration work",
     ],
-    usedInProjects: ["Lion Parcel Public Website SSR"],
+    usedInProjects: ["Lion Parcel Sender Dashboard & Website"],
   },
   {
     name: "Vue.js",
     category: "Frontend",
     aliases: ["vue", "vuejs", "vue.js", "vue 2", "vue 3"],
     explanation:
-      "Vue is important in Nicholas's experience because it appears in early CRM work, enterprise micro-frontend systems, and Nuxt 3 SSR public website delivery.",
+      "Vue appears in Nicholas's CRM and enterprise micro-frontend work, as well as Lion Parcel's existing SPA shipment flows and selected-menu migration to Nuxt SSR.",
     usedFor: [
       "CRM interfaces",
       "Enterprise internal modules",
       "Micro-frontend delivery with Vue 3 and Vite",
-      "Nuxt 3 SSR public website development",
+      "Existing SPA shipment-flow maintenance and selected-menu migration to Nuxt SSR",
     ],
     usedInProjects: [
       "Marketa Chat",
       "AP2T / ACMT / RTR",
-      "Lion Parcel Public Website SSR",
+      "Lion Parcel Sender Dashboard & Website",
     ],
   },
   {
@@ -182,7 +191,8 @@ export const stackKnowledge: StackKnowledge[] = [
       "Reducing runtime mistakes in multi-module apps",
     ],
     usedInProjects: [
-      "Lion Parcel Public Website SSR",
+      "Lion Parcel Sender Dashboard & Website",
+      "Lion Parcel Jastip App Revamp",
       "Real Estate Management",
       "Amani Supplier",
       "QC Mobile",
@@ -316,8 +326,32 @@ export const stackKnowledge: StackKnowledge[] = [
 
 export const projectTraining: ProjectTraining[] = [
   {
-    name: "Lion Parcel Public Website SSR",
+    name: "Lion Parcel Jastip App Revamp",
+    aliases: ["jastip", "jastip app", "jastip revamp", "lion parcel jastip"],
+    summary:
+      "An ongoing Lion Parcel Jastip application revamp using React, TypeScript, and Vite; this is work in progress, not a completed or shipped revamp.",
+    domain: "Jastip application frontend",
+    responsibilities: [
+      "Contributing to the ongoing Jastip frontend revamp in React and TypeScript.",
+      "Building UI within the application's routing, server-state, and client-state patterns.",
+    ],
+    stackRole: [
+      "React, TypeScript, and Vite for the frontend application and development tooling.",
+      "TanStack Router and TanStack Query for routing and server-state handling; Zustand for client state.",
+      "Tailwind CSS for styling and Vitest for unit-test tooling.",
+    ],
+    highlights: [
+      "Represents ongoing React frontend work alongside Lion Parcel's Vue/Nuxt applications, without implying sole ownership or release status.",
+    ],
+  },
+  {
+    name: "Lion Parcel Sender Dashboard & Website",
     aliases: [
+      "Lion Parcel Public Website SSR",
+      "sender dashboard",
+      "sender-dashboard",
+      "shipment flows",
+      "midtrans",
       "lion parcel",
       "lionparcel",
       "lionparcel.com",
@@ -327,27 +361,29 @@ export const projectTraining: ProjectTraining[] = [
       "nuxt ssr",
       "news media coverage",
       "media coverage",
+      "yellow.ai",
+      "yellow ai",
+      "recaptcha",
+      "malaysia shipping rates",
+      "customer chat widget",
     ],
     summary:
-      "A Nuxt 3 SSR migration for Lion Parcel's public website, lionparcel.com, focused on SEO-ready public pages, content delivery, i18n, performance, and maintainable customer-facing flows.",
-    domain: "Public logistics website and customer-facing content",
+      "Lion Parcel sender-dashboard and website frontend work spanning Nuxt UI, selected-menu migration from a legacy Vue SPA to Nuxt SSR, existing shipment flows, and payment handling.",
+    domain: "Logistics sender dashboard and customer-facing website",
     responsibilities: [
-      "Developing SSR-ready public website sections in the Nuxt 3 codebase.",
-      "Built and mounted news/media coverage sections and reusable brand logo marquee components.",
-      "Updated public navigation, corporate contact flows, Malaysia copy/assets, and localized customer-facing content.",
-      "Handled QA-driven production fixes across OTP resend behavior, agent wording, contact data, and public page copy.",
+      "Built Nuxt sender-dashboard UI and contributed to migrating selected menus from the legacy Vue SPA to Nuxt SSR, not a completed full migration.",
+      "Maintained existing SPA shipment flows and contributed to Midtrans payment integration and frontend payment handling.",
+      "Implemented and refined SSR public content and localized i18n flows in the Nuxt 3/Vue 3 codebase.",
+      "Contributed to Yellow.ai customer-chat integration and implemented reCAPTCHA loading regression fixes with focused local unit tests.",
+      "Implemented responsive Malaysia shipping-rate UI and API-backed banner rendering, then checked desktop and mobile behavior in the browser.",
     ],
     stackRole: [
-      "Nuxt 3 and Vue 3 for server-rendered public website pages.",
-      "TypeScript and Pinia for safer frontend structure and state management.",
-      "Nuxt i18n for Indonesia and Malaysia content paths.",
-      "Sitemap, robots, SEO metadata, Nuxt Image, Partytown, and compression tooling for search and performance needs.",
-      "Server API routes and composables for connecting public pages to Lion Parcel APIs.",
+      "Vue SPA and Nuxt 3/Vue 3 for shipment flows, sender-dashboard UI, and SSR website pages.",
+      "TypeScript, Pinia, and Nuxt i18n for typed UI state and localized content.",
+      "Midtrans for payment integration; Yellow.ai, reCAPTCHA, and APIs for customer-support and website integrations.",
     ],
     highlights: [
-      "The project is the SSR development track for the public Lion Parcel website.",
-      "Work is centered on SEO, performance, content-heavy pages, localization, and production reliability.",
-      "Recent contributions include WEBLP news/media coverage work, navbar news entry, Malaysia content fixes, and corporate contact updates.",
+      "The current work is supported by local unit tests and desktop/mobile browser checks without implying release status or business metrics.",
     ],
   },
   {
@@ -519,5 +555,7 @@ export const assistantTrainingRules = [
   "For project questions, prioritize the projects shown on the website and explain domain, responsibility, stack role, and practical impact.",
   "If a visitor asks for a comparison, compare using project evidence instead of generic opinions.",
   "If the answer is not supported by portfolio data, say the portfolio does not include that detail and suggest contacting Nicholas.",
+  "Do not infer deployment, release status, ownership, performance or SEO impact, or traffic and conversion metrics from implementation or test evidence.",
+  "Nicholas's official Lion Parcel title is Frontend Engineer. Describe selected-menu migration as partial and the Jastip revamp as ongoing; do not imply backend or NLP ownership from payment or chatbot integrations.",
   "Keep tone concise, practical, and recruiter-friendly.",
 ];

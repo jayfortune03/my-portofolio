@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Curriculum vitae for Nicholas Fortune, Frontend Engineer."
+    />
+    <title>Nicholas Fortune | Frontend Engineer</title>
+    <style>
+      :root {
+        /* Primitive palette: neutral paper with one restrained teal accent. */
+        --white: #ffffff;
+        --slate-50: #f3f6f6;
+        --slate-200: #d9e2e3;
+        --slate-600: #52616b;
+        --slate-900: #202c33;
+        --teal-800: #185b59;
+        /* Semantic tokens shared by the browser preview and printed PDF. */
+        --color-canvas: var(--slate-50);
+        --color-paper: var(--white);
+        --color-ink: var(--slate-900);
+        --color-muted: var(--slate-600);
+        --color-accent: var(--teal-800);
+        --color-rule: var(--slate-200);
+        --font-body: Arial, Helvetica, sans-serif;
+        --font-size-body: 10pt;
+        --font-size-name: 27pt;
+        --font-size-title: 11pt;
+        --font-size-section: 8.5pt;
+        --font-size-small: 9pt;
+        --font-size-caption: 8pt;
+        --line-height-body: 1.25;
+        --line-height-tight: 1.15;
+        --weight-regular: 400;
+        --weight-bold: 700;
+        --space-1: 1mm;
+        --space-tight: 0.8mm;
+        --space-heading: 1.5mm;
+        --space-2: 2mm;
+        --space-3: 3mm;
+        --space-4: 4mm;
+        --space-6: 6mm;
+        --space-8: 8mm;
+        --page-width: 210mm;
+        --page-height: 297mm;
+        --page-margin: 13mm;
+        --rule-width: 0.25mm;
+        --list-indent: 4.5mm;
+        /* Component tokens. */
+        --section-heading-color: var(--color-accent);
+        --header-rule-color: var(--color-accent);
+        --paper-shadow: 0 8px 36px rgb(32 44 51 / 8%);
+      }
+
+      @page {
+        size: A4;
+        margin: 13mm;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        color: var(--color-ink);
+        background: var(--color-canvas);
+        font-family: var(--font-body);
+        font-size: var(--font-size-body);
+        font-weight: var(--weight-regular);
+        line-height: var(--line-height-body);
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      .page {
+        width: min(100%, var(--page-width));
+        min-height: var(--page-height);
+        margin-inline: auto;
+        padding: var(--page-margin);
+        color: var(--color-ink);
+        background: var(--color-paper);
+        box-shadow: var(--paper-shadow);
+      }
+
+      .page + .page {
+        margin-top: var(--space-8);
+      }
+
+      header {
+        margin-bottom: var(--space-4);
+        padding-bottom: var(--space-3);
+        border-bottom: 0.6mm solid var(--header-rule-color);
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul {
+        margin-top: 0;
+      }
+
+      h1 {
+        margin-bottom: var(--space-2);
+        font-size: var(--font-size-name);
+        line-height: var(--line-height-tight);
+        letter-spacing: -0.04em;
+      }
+
+      .headline {
+        margin-bottom: var(--space-3);
+        color: var(--color-accent);
+        font-size: var(--font-size-title);
+        font-weight: var(--weight-bold);
+      }
+
+      .contact {
+        margin-bottom: 0;
+        color: var(--color-muted);
+        font-size: var(--font-size-small);
+        line-height: 1.45;
+      }
+
+      .profile-links {
+        margin-top: var(--space-1);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--color-accent);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 3px;
+      }
+
+      section + section {
+        margin-top: var(--space-3);
+      }
+
+      h2 {
+        margin-bottom: var(--space-heading);
+        padding-bottom: var(--space-1);
+        border-bottom: var(--rule-width) solid var(--color-rule);
+        color: var(--section-heading-color);
+        font-size: var(--font-size-section);
+        line-height: var(--line-height-tight);
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        break-after: avoid;
+      }
+
+      h3 {
+        margin-bottom: 0;
+        font-size: inherit;
+        line-height: inherit;
+        break-after: avoid;
+      }
+
+      h3 span {
+        color: var(--color-accent);
+      }
+
+      p {
+        margin-bottom: var(--space-1);
+      }
+
+      .skill-line:last-child,
+      .entry > :last-child,
+      .project > :last-child,
+      .education-list,
+      .achievement-list {
+        margin-bottom: 0;
+      }
+
+      .entry + .entry,
+      .project + .project {
+        margin-top: var(--space-2);
+      }
+
+      .entry,
+      .project {
+        break-inside: avoid;
+      }
+
+      .period {
+        margin-bottom: var(--space-1);
+        color: var(--color-muted);
+        font-size: var(--font-size-small);
+      }
+
+      .entry > p:last-child {
+        color: var(--color-muted);
+        font-size: var(--font-size-small);
+      }
+
+      .skill-line {
+        font-size: var(--font-size-small);
+        line-height: 1.35;
+      }
+
+      .skill-line strong {
+        color: var(--color-ink);
+      }
+
+      ul {
+        margin-bottom: var(--space-1);
+        padding-left: var(--list-indent);
+      }
+
+      li + li {
+        margin-top: var(--space-tight);
+      }
+
+      li::marker {
+        color: var(--color-accent);
+      }
+
+      li {
+        orphans: 2;
+        widows: 2;
+      }
+
+      .page-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-3);
+        margin-top: var(--space-3);
+        padding-top: var(--space-2);
+        border-top: var(--rule-width) solid var(--color-rule);
+        color: var(--color-muted);
+        font-size: var(--font-size-caption);
+      }
+
+      .preview-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        width: min(100%, var(--page-width));
+        margin: 0 auto var(--space-4);
+        color: var(--color-muted);
+        font-size: var(--font-size-small);
+      }
+
+      .preview-toolbar a {
+        padding: var(--space-3) var(--space-4);
+        border: 1px solid var(--color-accent);
+        color: var(--color-accent);
+        font-weight: var(--weight-bold);
+      }
+
+      strong,
+      h1,
+      h2,
+      h3 {
+        font-weight: var(--weight-bold);
+      }
+
+      @media screen {
+        body {
+          padding: var(--space-8) var(--space-4);
+        }
+      }
+
+      @media screen and (max-width: 600px) {
+        body {
+          padding: var(--space-4) var(--space-2);
+        }
+
+        .page {
+          min-height: auto;
+          padding: var(--space-6) var(--space-4);
+        }
+
+        h1 {
+          font-size: 24pt;
+        }
+
+        .contact a {
+          overflow-wrap: anywhere;
+        }
+      }
+
+      @media print {
+        .preview-toolbar {
+          display: none;
+        }
+
+        html,
+        body {
+          background: var(--color-paper);
+        }
+
+        .page {
+          width: auto;
+          min-height: auto;
+          margin: 0;
+          padding: 0;
+          box-shadow: none;
+        }
+
+        .page + .page {
+          margin-top: 0;
+          break-before: page;
+          page-break-before: always;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="preview-toolbar" aria-label="CV preview">
+      <span>Nicholas Fortune / CV preview · A4</span>
+      <a href="nicholas-fortune-cv.pdf" download>Download PDF</a>
+    </nav>
+    <main class="cv">
+      <article class="page" aria-label="Curriculum vitae page 1">
+        <header>
+          <h1>Nicholas Fortune</h1>
+          <p class="headline">Frontend Engineer</p>
+          <p class="contact">
+            Tangerang, Indonesia |
+            <a href="tel:+6287741029000">+(62) 877-4102-9000</a> |
+            <a href="mailto:nfortune03@gmail.com">nfortune03@gmail.com</a>
+          </p>
+          <p class="contact profile-links">
+            <a href="https://github.com/jayfortune03">github.com/jayfortune03</a> |
+            <a href="https://www.linkedin.com/in/nicholas-fortune/">linkedin.com/in/nicholas-fortune</a>
+          </p>
+        </header>
+
+        <section aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Professional Summary</h2>
+          <p>
+            Frontend Engineer with 4+ years building customer-facing and enterprise applications.
+            Strong in React, Next.js, Nuxt 3, Vue.js, TypeScript, SPA-to-SSR migration, and payment
+            integration. Broader work spans CRM, mobile, and operational systems, with full-stack
+            delivery, mentoring, agentic coding, and Jira-supported collaboration.
+          </p>
+        </section>
+
+        <section aria-labelledby="skills-heading">
+          <h2 id="skills-heading">Technical Skills</h2>
+          <p class="skill-line">
+            <strong>Frontend:</strong> React, Next.js, Nuxt 3, Vue.js, JavaScript, TypeScript,
+            Tailwind CSS, Material UI, Ant Design Vue, Vite, Pinia, Vuex, TanStack Router/Query,
+            Zustand, React Hook Form, Zod, Micro-Frontend, Module Federation
+          </p>
+          <p class="skill-line">
+            <strong>Backend:</strong> Node.js, Express.js, NestJS, Golang, Gin, REST APIs, Clean
+            Architecture, Nuxt Server API routes
+          </p>
+          <p class="skill-line">
+            <strong>Database and Cloud:</strong> PostgreSQL, PocketBase, CouchDB, Google Cloud
+            Platform, Docker
+          </p>
+          <p class="skill-line">
+            <strong>Web, SEO, and Realtime:</strong> SSR, i18n, SEO metadata, sitemap, robots, Nuxt
+            Image, Partytown, Server-Sent Events, Socket, Firebase Cloud Messaging
+          </p>
+          <p class="skill-line">
+            <strong>Integrations and Testing:</strong> Midtrans Snap, Xendit API, WhatsApp API, JWT,
+            OAuth, Vitest, Jest, Cypress
+          </p>
+          <p class="skill-line">
+            <strong>Tools and Workflow:</strong> Git, GitHub, GitLab, Jira, Agile, Scrum, ESLint,
+            Prettier, Notion, Trello, Agentic Coding, Codex, GPT, Gemini
+          </p>
+        </section>
+
+        <section aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Professional Experience</h2>
+
+          <article class="entry">
+            <h3>Frontend Engineer <span>| Lion Parcel</span></h3>
+            <p class="period"><time datetime="2026-06">June 2026</time> - Present</p>
+            <ul>
+              <li>
+                Built Nuxt sender-dashboard interfaces and migrated selected menus from the
+                existing Vue SPA to Nuxt SSR.
+              </li>
+              <li>
+                Maintained existing SPA shipment flows and integrated Midtrans Snap payment
+                handling, including success, pending, error, and close states.
+              </li>
+              <li>
+                Currently contributing to the React/TypeScript Jastip app revamp, including
+                payment-status synchronization and interactive shipping-label previews.
+              </li>
+              <li>
+                Delivered localized public content, customer-chat integration, reCAPTCHA fixes,
+                and responsive shipping-rate interfaces.
+              </li>
+              <li>
+                Used agentic coding and Jira-supported task tracking alongside focused unit tests
+                and desktop/mobile browser checks.
+              </li>
+            </ul>
+            <p>
+              <strong>Tech:</strong> Nuxt 3, Vue 2/3, React, TypeScript, Pinia, Tailwind CSS,
+              Midtrans Snap, TanStack Query, Vitest
+            </p>
+          </article>
+
+          <article class="entry">
+            <h3>Frontend Developer <span>| PLN Icon Plus</span></h3>
+            <p class="period">
+              <time datetime="2025-10">October 2025</time> -
+              <time datetime="2026-06">June 2026</time>
+            </p>
+            <ul>
+              <li>
+                Revamped internal CRM, metering, route management, and reporting interfaces for
+                high-traffic enterprise users.
+              </li>
+              <li>
+                Implemented micro-frontend architecture with Module Federation to support
+                independent delivery of AP2T, ACMT, RTR, CRM, and reporting modules.
+              </li>
+              <li>
+                Built reusable Vue 3, TypeScript, Vite, Tailwind CSS, and Ant Design Vue components
+                while integrating REST APIs, JWT flows, and authorized media fetching.
+              </li>
+            </ul>
+            <p>
+              <strong>Tech:</strong> Vue 3, TypeScript, Vite, Tailwind CSS, Ant Design Vue,
+              REST APIs, JWT, Module Federation
+            </p>
+          </article>
+
+          <article class="entry">
+            <h3>Lead Fullstack Engineer <span>| Amani Group Indonesia</span></h3>
+            <p class="period">
+              <time datetime="2024-09">September 2024</time> -
+              <time datetime="2025-09">September 2025</time>
+            </p>
+            <ul>
+              <li>
+                Led development of Real Estate Management, Amani Sales Agent, Amani Supplier, and
+                Amani Contractor platforms for property and construction operations.
+              </li>
+              <li>
+                Architected typed frontend and backend systems using Next.js, TypeScript,
+                Express.js, NestJS, Golang, PostgreSQL, Material UI, and GCP.
+              </li>
+              <li>
+                Implemented Server-Sent Events for real-time authentication, payment, order,
+                material tracking, and operational status monitoring workflows.
+              </li>
+              <li>
+                Integrated Xendit payment flows and contractor-facing e-commerce features for
+                construction material ordering.
+              </li>
+            </ul>
+            <p>
+              <strong>Tech:</strong> Next.js, TypeScript, Express.js, NestJS, Golang,
+              PostgreSQL, SSE, GCP, Xendit
+            </p>
+          </article>
+        </section>
+        <footer class="page-footer">
+          <span>Nicholas Fortune · Frontend Engineer</span>
+          <span>01 / 02</span>
+        </footer>
+      </article>
+
+      <article class="page" aria-label="Curriculum vitae page 2">
+        <section aria-label="Professional Experience continued">
+          <h2>Professional Experience · Continued</h2>
+          <article class="entry">
+            <h3>Lead Fullstack Engineer <span>| HappyHomes</span></h3>
+            <p class="period">
+              <time datetime="2023-09">September 2023</time> -
+              <time datetime="2024-09">September 2024</time>
+            </p>
+            <ul>
+              <li>
+                Led development of a property CRM for sales, house booking, order management,
+                customer tracking, and payment monitoring.
+              </li>
+              <li>
+                Built responsive frontend and backend architecture with React, Express.js,
+                PostgreSQL, PocketBase, TanStack Query, and Material UI.
+              </li>
+              <li>
+                Implemented Server-Sent Events for real-time payment tracking to reduce conflicting
+                transactions and improve data accuracy.
+              </li>
+              <li>
+                Maintained a React Native quality-control mobile app for on-site construction
+                verification, photo capture, and inspection workflows.
+              </li>
+            </ul>
+            <p>
+              <strong>Tech:</strong> React, React Native, TypeScript, Express.js, PostgreSQL,
+              PocketBase, TanStack Query, SSE, Material UI, GCP, Xendit
+            </p>
+          </article>
+
+          <article class="entry">
+            <h3>Fullstack Engineer <span>| Marketa Technology Indonesia</span></h3>
+            <p class="period">
+              <time datetime="2022-06">June 2022</time> -
+              <time datetime="2023-09">September 2023</time>
+            </p>
+            <ul>
+              <li>
+                Developed frontend and backend architecture for a CRM system serving property sales
+                and customer support teams.
+              </li>
+              <li>
+                Built chat-based lead tracking, customer profiling, WhatsApp API communication, and
+                Firebase Cloud Messaging workflows.
+              </li>
+              <li>
+                Converted the web application into cross-platform mobile and desktop experiences
+                using CapacitorJS and Electron.
+              </li>
+            </ul>
+            <p>
+              <strong>Tech:</strong> Vue 2, JavaScript, Vuex, Vuetify, Express.js, Socket,
+              PostgreSQL, Firebase, CapacitorJS, Electron, GCP
+            </p>
+          </article>
+
+          <article class="entry">
+            <h3>Frontend Engineer <span>| Growth and Wealth Capital</span></h3>
+            <p class="period">
+              <time datetime="2021-09">September 2021</time> -
+              <time datetime="2022-06">June 2022</time>
+            </p>
+            <ul>
+              <li>
+                Developed responsive CRM interfaces using Vue 2, Vuex, Vuetify, Tailwind CSS, and
+                JavaScript.
+              </li>
+              <li>
+                Translated product requirements into maintainable frontend features with
+                cross-functional teams.
+              </li>
+              <li>
+                Integrated WhatsApp third-party API workflows into a web-based CRM application for
+                sales communication.
+              </li>
+            </ul>
+            <p>
+              <strong>Tech:</strong> Vue 2, JavaScript, Vuex, Vuetify, Tailwind CSS, WhatsApp API
+            </p>
+          </article>
+        </section>
+
+        <section aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Selected Projects</h2>
+
+          <article class="project">
+            <h3>Lion Parcel Web Platform and Jastip Revamp</h3>
+            <ul>
+              <li>
+                Contributed Nuxt sender-dashboard UI, partial SPA-to-SSR migration, shipment
+                maintenance, and Midtrans Snap integration. Ongoing React Jastip work includes
+                payment sync and shipping-label previews.
+              </li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <h3>Real Estate Management System</h3>
+            <ul>
+              <li>
+                Built a property developer platform for land acquisition, permits, housing license
+                tracking, construction progress, procurement, dashboards, and real-time status
+                monitoring.
+              </li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <h3>Amani Contractor and Supplier Platforms</h3>
+            <ul>
+              <li>
+                Created contractor-facing purchasing and internal material inventory systems for
+                construction material catalog management, ordering, logistics, and real-time
+                tracking.
+              </li>
+            </ul>
+          </article>
+
+          <article class="project">
+            <h3>HappyHomes CRM and QC Mobile</h3>
+            <ul>
+              <li>
+                Delivered property CRM workflows, real-time payment tracking, dashboards, and a
+                mobile app for construction quality checks and photo verification.
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <section aria-labelledby="education-heading">
+          <h2 id="education-heading">Education and Certifications</h2>
+          <ul class="education-list">
+            <li>
+              Hacktiv8 - Full Stack JavaScript Immersive Certification,
+              <time datetime="2021-06">June 2021</time> -
+              <time datetime="2021-09">September 2021</time>
+            </li>
+            <li>
+              Bonavita Senior High School, Multimedia, Tangerang,
+              <time datetime="2018-07">July 2018</time> -
+              <time datetime="2021-06">June 2021</time>
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="achievements-heading">
+          <h2 id="achievements-heading">Achievements</h2>
+          <ul class="achievement-list">
+            <li>
+              Contributed Nuxt sender UI and selected-menu SPA-to-SSR migration; ongoing React
+              Jastip revamp.
+            </li>
+            <li>
+              Built a PocketBase-to-PostgreSQL ETL pipeline with data-integrity validation.
+            </li>
+            <li>
+              Delivered independently deployable enterprise modules with micro-frontend architecture.
+            </li>
+            <li>
+              Architected SSE workflows for real-time payment and construction-material tracking.
+            </li>
+            <li>
+              Led full-stack delivery, mentored junior developers, and established clean code practices.
+            </li>
+          </ul>
+        </section>
+        <footer class="page-footer">
+          <span>Nicholas Fortune · Frontend Engineer</span>
+          <span>02 / 02</span>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

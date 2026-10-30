@@ -1,5 +1,5 @@
 export function SocialPreviewImage() {
-  const tags = ["Full Stack", "Frontend", "Backend", "TypeScript", "React", "Next.js", "NestJS", "PostgreSQL"];
+  const tags = ["Full Stack", "Frontend", "Backend", "TypeScript", "React", "Next.js", "Nuxt SSR", "Customer-facing"];
 
   return (
     <div
@@ -42,7 +42,7 @@ export function SocialPreviewImage() {
           Nicholas Fortune builds scalable product systems.
         </div>
         <div style={{ maxWidth: 930, color: "rgba(237, 247, 241, 0.74)", fontSize: 30, lineHeight: 1.35 }}>
-          CRM platforms, backend APIs, web apps, mobile workflows, and real-time operational systems.
+          Sender dashboards, Vue-to-Nuxt migration, an ongoing React Jastip revamp, CRM, APIs, and real-time systems.
         </div>
       </div>
 

@@ -14,7 +14,7 @@ const siteUrl = rawSiteUrl.startsWith("http")
   : `https://${rawSiteUrl}`;
 const siteTitle = "Nicholas Fortune | Full Stack, Frontend & Backend Engineer";
 const siteDescription =
-  "Portfolio of Nicholas Fortune, a full stack, frontend, and backend engineer building scalable web, mobile, CRM, backend API, and real-time systems.";
+  "Nicholas Fortune, Full Stack Engineer and Frontend Engineer at Lion Parcel: sender dashboards, Vue-to-Nuxt migration, payment flows, and an ongoing React Jastip revamp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,6 +31,9 @@ export const metadata: Metadata = {
     "Next.js Developer",
     "React Developer",
     "TypeScript Developer",
+    "Nuxt 3 Developer",
+    "Vue 3 Developer",
+    "Customer-facing Web Applications",
     "NestJS Developer",
     "PostgreSQL",
     "Real-time Systems",

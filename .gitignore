@@ -24,3 +24,6 @@ pnpm-debug.log*
 # Hosting and OS metadata
 .vercel/
 .DS_Store
+.omo
+.playwright-mcp
+.serena

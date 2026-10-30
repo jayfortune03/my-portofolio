@@ -43,10 +43,13 @@ function HeroSectionComponent(
           Nicholas Fortune, Full Stack Engineer.
         </h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-white/72">
-          I build scalable CRM, real-time, mobile, and enterprise platforms
-          across frontend, backend, cloud, and team leadership. The work is
-          practical: clean architecture, fast interfaces, reliable data flows,
-          and systems that operators can use every day.
+          I&apos;m currently a Frontend Engineer at Lion Parcel, building sender
+          dashboard UI, migrating selected Vue menus to Nuxt SSR, maintaining
+          shipment and payment flows, and contributing to an ongoing React Jastip
+          app revamp.
+          My broader full-stack career spans CRM, real-time, mobile, and
+          enterprise systems across frontend, backend, cloud, and team
+          leadership.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button

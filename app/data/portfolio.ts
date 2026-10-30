@@ -71,8 +71,8 @@ export const experiences: Experience[] = [
     role: "Frontend Engineer",
     company: "Lion Parcel",
     period: "Jun 2026 - Present",
-    signal: "Public website SSR migration",
-    body: "Developing the Nuxt 3 SSR version of lionparcel.com, covering SEO-focused public pages, news/media coverage sections, Malaysia content, corporate contact flows, i18n, performance, and production QA fixes.",
+    signal: "Sender dashboard, SSR migration & payments",
+    body: "Building Nuxt sender-dashboard interfaces and migrating selected menus from the existing Vue SPA to Nuxt SSR while maintaining SPA shipment flows and Midtrans Snap payment experiences. Currently contributing to the React/TypeScript Jastip app revamp, using agentic coding and Jira-supported delivery workflows.",
   },
   {
     role: "Frontend Developer",
@@ -113,15 +113,27 @@ export const experiences: Experience[] = [
 
 export const projects: Project[] = [
   {
-    name: "Lion Parcel Public Website SSR",
-    type: "Public logistics website | Jun 2026 - Present",
+    name: "Lion Parcel Sender Dashboard & Website",
+    type: "Logistics web platform | Jun 2026 - Present",
     description:
-      "Nuxt 3 SSR migration for lionparcel.com with SEO-ready public pages, news and media coverage modules, Malaysia content updates, corporate contact flows, i18n, performance tooling, and production QA fixes.",
-    stack: ["Nuxt 3", "Vue 3", "SSR", "TypeScript", "Pinia", "SEO"],
+      "Contributing sender-dashboard UI in Nuxt, migrating selected Vue SPA menus to Nuxt SSR, maintaining existing shipment flows, and integrating Midtrans Snap payments. Additional work covers localized public content, customer-chat integration, and responsive shipping-rate interfaces.",
+    stack: ["Nuxt 3", "Vue 3", "Vue 2", "TypeScript", "Pinia", "Tailwind CSS", "Midtrans", "Vitest"],
     visual: {
       variant: "website",
       label: "lionparcel.com.ssr",
       accent: "coral",
+    },
+  },
+  {
+    name: "Lion Parcel Jastip App Revamp",
+    type: "Seller and checkout application | In progress",
+    description:
+      "Contributing to an ongoing React/TypeScript revamp of the Jastip app, including seller workflows, payment-status synchronization, and interactive shipping-label previews. Uses typed routing, server-state management, form validation, and agentic coding with Jira-supported task tracking.",
+    stack: ["React", "TypeScript", "Vite", "TanStack Router", "TanStack Query", "Zustand", "Tailwind CSS", "Vitest"],
+    visual: {
+      variant: "commerce",
+      label: "jastip.revamp_in_progress",
+      accent: "amber",
     },
   },
   {
@@ -243,6 +255,12 @@ export const stackGroups: StackGroup[] = [
       "TypeScript",
       "Tailwind",
       "Pinia",
+      "Vuex",
+      "TanStack Router",
+      "TanStack Query",
+      "Zustand",
+      "React Hook Form",
+      "Zod",
       "Material UI",
       "Ant Design Vue",
       "Vite",
@@ -281,20 +299,31 @@ export const stackGroups: StackGroup[] = [
       "GCP",
       "Docker",
       "Xendit",
+      "Midtrans",
       "JWT",
       "OAuth",
     ],
+  },
+  {
+    label: "Testing & Quality",
+    icon: "frontend",
+    items: ["Vitest", "Jest", "Cypress", "ESLint", "Prettier"],
+  },
+  {
+    label: "Engineering Workflow",
+    icon: "cloud",
+    items: ["Git", "GitHub", "GitLab", "Jira", "Agentic Coding", "Codex", "GPT", "Gemini", "Agile", "Scrum"],
   },
 ];
 
 export const achievements: Achievement[] = [
   {
     year: "2026 - Present",
-    title: "Public Website SSR Migration",
+    title: "Sender Dashboard, SSR Migration & Payments",
     description:
-      "Contributing to Lion Parcel's public website migration to Nuxt 3 SSR for faster rendering, stronger SEO coverage, and maintainable public content delivery.",
+      "Contributing to Lion Parcel's sender dashboard and selected-menu migration from Vue SPA to Nuxt SSR while supporting existing shipping and payment experiences.",
     contribution:
-      "Built and refined SSR-ready public website sections including news media coverage, reusable brand marquee components, navigation updates, Malaysia content/contact flows, and production QA fixes.",
+      "Built Nuxt sender-dashboard interfaces, maintained SPA shipment flows, and integrated Midtrans Snap payment handling. Also contributing to the in-progress Jastip app revamp with React/TypeScript, automated tests, and agentic coding supported by Jira task tracking.",
   },
   {
     year: "2025",
@@ -457,16 +486,18 @@ export const journeyNodes: JourneyNode[] = [
   {
     id: "lion-parcel-ssr",
     year: "2026",
-    title: "Lion Parcel SSR",
-    stack: "Nuxt 3 / SSR",
+    title: "Lion Parcel Web",
+    stack: "Nuxt / Vue / React",
     description:
-      "Public logistics website migration for lionparcel.com with SSR, SEO, i18n, and content-heavy customer pages.",
+      "Sender-dashboard UI, selected-menu SPA-to-SSR migration, shipment maintenance, payments, and an ongoing Jastip app revamp.",
     details: [
-      "Developed Nuxt 3 SSR public website sections for news, media coverage, and brand content.",
-      "Maintained Malaysia and corporate contact flows with localized copy and QA-driven fixes.",
-      "Worked across SEO metadata, sitemap/robots setup, performance tooling, analytics, and server API integration.",
+      "Built Nuxt sender-dashboard interfaces and migrated selected menus from the existing Vue SPA to Nuxt SSR.",
+      "Maintained existing SPA shipment flows and integrated Midtrans Snap payment handling.",
+      "Contributed localized content, Yellow.ai customer chat, reCAPTCHA fixes, and responsive Malaysia shipping-rate UI.",
+      "Currently contributing to the React/TypeScript Jastip app revamp, including payment-status synchronization and shipping-label previews.",
+      "Used agentic coding and Jira-supported task tracking, alongside unit tests and desktop/mobile browser checks.",
     ],
-    tech: ["Nuxt 3", "Vue 3", "TypeScript", "Pinia", "i18n", "SEO"],
+    tech: ["Nuxt 3", "Vue 3", "Vue 2", "React", "TypeScript", "Midtrans", "Vitest", "Jira"],
     color: "#fb7185",
     position: [4.45, -0.05, 0.34],
     shape: "sphere",

@@ -301,10 +301,11 @@ function buildPortfolioContext() {
   return JSON.stringify(
     {
       name: "Nicholas Fortune",
+      gitIdentities: ["Nicholas Fortune", "jayfortune03"],
       location: "Tangerang, Indonesia",
       headline: "Full Stack Engineer",
       summary:
-        "Builds scalable CRM, real-time, mobile, backend API, micro-frontend, and enterprise operational systems.",
+        "Full Stack Engineer currently working as Frontend Engineer at Lion Parcel on sender-dashboard UI, selected Vue SPA-to-Nuxt SSR menu migration, SPA shipment flows, Midtrans payment integration, and an ongoing React Jastip revamp. Broader experience includes CRM, real-time, mobile, backend API, and enterprise systems; uses agentic coding and Jira workflows.",
       heroStats: heroStats.map(([value, label]) => `${value} ${label}`),
       experiences,
       projects,
@@ -397,7 +398,8 @@ function formatStackAnswer(question: string, stackSummary: string[]) {
 
   const strongestStacks = [
     "TypeScript for safer frontend/backend contracts.",
-    "Nuxt 3/Vue 3 SSR for public website, SEO, i18n, and performance-focused routes.",
+    "Vue SPA and Nuxt 3 SSR for sender dashboards, selected-menu migration, shipment flows, and localized website UI.",
+    "React/TypeScript/Vite with TanStack Router/Query, Zustand, Tailwind, and Vitest in the ongoing Jastip revamp.",
     "React/Next.js and Vue for CRM, admin, dashboard, and enterprise frontend work.",
     "Node.js/Express, NestJS, and Golang for APIs and backend services.",
     "PostgreSQL, GCP, SSE, Socket, and Firebase for data, cloud, and real-time flows.",
@@ -418,7 +420,7 @@ function formatProjectAnswer(question: string, coreProjects: string[]) {
     return `${relevantProject.name} is a ${relevantProject.type}. ${relevantProject.description}\n\nStack: ${relevantProject.stack.join(", ")}.`;
   }
 
-  return `Main projects on Nicholas' portfolio:\n${formatList(coreProjects)}\n\nOverall, the work is strongest around public SSR websites, real estate operations, CRM, payment/material tracking, mobile inspection, chat CRM, and enterprise micro-frontends.`;
+  return `Main projects on Nicholas' portfolio:\n${formatList(coreProjects)}\n\nThe work spans sender dashboards, partial Vue-to-Nuxt migration, an ongoing React Jastip revamp, CRM, real estate operations, payment/material tracking, mobile inspection, chat CRM, and enterprise micro-frontends.`;
 }
 
 function formatWebsiteStructureAnswer() {
@@ -481,7 +483,7 @@ function getLocalIntents(): FaqIntent[] {
       ],
       answer: () => ({
         answer:
-          `Nicholas Fortune is a Full Stack Engineer from Tangerang, Indonesia. He focuses on public SSR websites, CRM, real-time systems, mobile apps, backend APIs, micro-frontends, and enterprise operational platforms.\n\nHe currently works as ${currentRole.role} at ${currentRole.company}, with lead full-stack experience at Amani Group Indonesia and HappyHomes.`,
+          `Nicholas Fortune is a Full Stack Engineer from Tangerang, Indonesia, currently working as ${currentRole.role} at ${currentRole.company}. His Lion Parcel work includes sender-dashboard UI, selected Vue-to-Nuxt menu migration, existing shipment flows, Midtrans payment integration, and an ongoing React Jastip revamp.\n\nHis broader career spans CRM, real-time systems, mobile apps, backend APIs, micro-frontends, and lead full-stack roles at Amani Group Indonesia and HappyHomes.`,
         actions: getSuggestedActions("contact"),
       }),
     },
@@ -501,7 +503,7 @@ function getLocalIntents(): FaqIntent[] {
         "pekerjaan",
       ],
       answer: () => ({
-        answer: `Nicholas' recent experience:\n${formatList(recentExperience)}\n\nHis recurring work areas are public SSR websites, CRM, real estate operational platforms, mobile QC, chat CRM, reporting, and enterprise micro-frontends.`,
+        answer: `Nicholas' recent experience:\n${formatList(recentExperience)}\n\nHis work spans sender dashboards, selected-menu Vue-to-Nuxt migration, shipment/payment flows, an ongoing React Jastip revamp, CRM, real estate operations, mobile QC, and enterprise micro-frontends.`,
         actions: [
           { label: "Lihat LinkedIn", href: profileLinks.linkedin, external: true },
           { label: "Download CV", href: cvFiles.pdf, download: true },
@@ -527,6 +529,12 @@ function getLocalIntents(): FaqIntent[] {
         "database",
         "cloud",
         "tools",
+        "agentic coding",
+        "agentic",
+        "ai coding",
+        "ai-assisted",
+        "jira",
+        "workflow",
         "react",
         "next",
         "nuxt",
@@ -609,6 +617,11 @@ function getLocalIntents(): FaqIntent[] {
         "lion parcel",
         "lionparcel",
         "lionparcel.com",
+        "jastip",
+        "sender dashboard",
+        "sender-dashboard",
+        "midtrans",
+        "shipment flows",
         "nuxt",
         "ssr",
         "public website",
