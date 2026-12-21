@@ -1,4 +1,5 @@
 export type Experience = {
+  id: string;
   role: string;
   company: string;
   period: string;
@@ -6,29 +7,37 @@ export type Experience = {
   body: string;
 };
 
+export type ProjectCategory = "Frontend" | "Full stack" | "Mobile";
+
+export type ProjectContext = "Work" | "Freelance" | "Personal MVP";
+
+export type ProjectLink = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
+  slug: string;
   name: string;
+  company: string;
+  period: string;
+  role: string;
   type: string;
+  category: ProjectCategory;
+  context: ProjectContext;
+  featured?: boolean;
+  live?: ProjectLink;
   description: string;
+  problem?: string;
+  contributions: string[];
+  outcomes?: string[];
   stack: string[];
-  visual: {
-    variant:
-      | "operations"
-      | "supplier"
-      | "commerce"
-      | "crm"
-      | "mobile"
-      | "chat"
-      | "modules"
-      | "website";
-    label: string;
-    accent: "mint" | "aqua" | "coral" | "amber" | "violet";
-  };
+  flow?: string[];
+  sources?: ProjectLink[];
 };
 
 export type StackGroup = {
   label: string;
-  icon: "frontend" | "backend" | "mobile" | "cloud";
   items: string[];
 };
 
@@ -39,470 +48,610 @@ export type Achievement = {
   contribution: string;
 };
 
-export type JourneyNode = {
+export type JourneyStop = {
   id: string;
   year: string;
   title: string;
-  stack: string;
-  description: string;
-  details: string[];
+  org: string;
+  kind: "role" | "milestone";
+  summary: string;
+  points: string[];
   tech: string[];
-  color: string;
-  position: [number, number, number];
-  shape: "box" | "sphere" | "octa" | "mobile" | "modules";
+  projectSlug?: string;
+};
+
+export type WorkStep = {
+  title: string;
+  body: string;
+  tools: string[];
+};
+
+export const site = {
+  name: "Nicholas Fortune",
+  title: "Nicholas Fortune | Full Stack Engineer · builds with AI coding agents",
+  headline: "Full Stack Engineer · builds with AI coding agents",
+  availability: "Open to remote, hybrid and onsite roles.",
+  description:
+    "Nicholas Fortune, full stack engineer in Tangerang, Indonesia, currently a frontend engineer at Lion Parcel. Builds with AI coding agents and reviews every line. Worked on the LioJastip rebuild, live at IMBEX 2026. Open to remote, hybrid and onsite roles.",
+  location: "Tangerang, Indonesia",
 };
 
 export const navLinks = [
+  { label: "Work", href: "#work" },
   { label: "Journey", href: "#journey" },
   { label: "Projects", href: "#projects" },
-  { label: "Stack", href: "#stack" },
-  { label: "Certification", href: "#certification" },
+  { label: "How I work", href: "#how-i-work" },
   { label: "Contact", href: "#contact" },
-] as const;
-
-export const heroStats = [
-  ["4+", "years"],
-  ["13+", "major builds"],
-  ["Full", "stack scope"],
 ] as const;
 
 export const experiences: Experience[] = [
   {
+    id: "lion-parcel",
     role: "Frontend Engineer",
     company: "Lion Parcel",
     period: "Jun 2026 - Present",
-    signal: "Sender dashboard, SSR migration & payments",
-    body: "Building Nuxt sender-dashboard interfaces and migrating selected menus from the existing Vue SPA to Nuxt SSR while maintaining SPA shipment flows and Midtrans Snap payment experiences. Currently contributing to the React/TypeScript Jastip app revamp, using agentic coding and Jira-supported delivery workflows.",
+    signal: "LioJastip, lionparcel.com, sender dashboard",
+    body: "Worked on the LioJastip rebuild (seller app and buyer checkout) before its IMBEX 2026 launch. Day to day I work on lionparcel.com and the sender dashboard: checkout, payments, shipment and payment history, claims and the Malaysia site. Most tickets go through a coding agent first and a line-by-line review after.",
   },
   {
+    id: "pln-icon-plus",
     role: "Frontend Developer",
     company: "PLN Icon Plus",
     period: "Oct 2025 - Jun 2026",
     signal: "Enterprise micro-frontends",
-    body: "Modernizing internal CRM, metering, route management, and financial reporting systems with Vue 3, Vite, TypeScript, Tailwind, Ant Design Vue, REST APIs, JWT auth, and Module Federation.",
+    body: "Rebuilt internal CRM (AP2T), meter reading and route (ACMT) and financial reporting (RTR) screens as Vue 3 micro-frontends loaded into a host app with Module Federation.",
   },
   {
+    id: "amani",
     role: "Lead Fullstack Engineer",
     company: "Amani Group Indonesia",
     period: "Sep 2024 - Sep 2025",
-    signal: "Real estate operations platform",
-    body: "Led REM, partner sales, supplier, and contractor platforms using Next.js, Express, NestJS, Golang, PostgreSQL, Material UI, GCP, Xendit, TanStack Query, and Server-Sent Events.",
+    signal: "Real estate and construction platforms",
+    body: "Led the team behind the real estate management system, the partner sales app, and the supplier and contractor apps for construction materials. Next.js on the front, Express, NestJS and Go on the back, PostgreSQL and GCP underneath.",
   },
   {
+    id: "happyhomes",
     role: "Lead Fullstack Engineer",
     company: "HappyHomes",
     period: "Sep 2023 - Sep 2024",
-    signal: "CRM and mobile QC systems",
-    body: "Built property CRM flows, payment tracking, dashboards, and React Native quality-control tooling with Express, PostgreSQL, PocketBase, GCP, and real-time updates.",
+    signal: "Property CRM and QC app",
+    body: "Led the property sales CRM (React, Express, live payment status over SSE) and maintained the React Native app site inspectors used for quality checks.",
   },
   {
+    id: "marketa",
     role: "Fullstack Engineer",
     company: "Marketa Technology Indonesia",
     period: "Jun 2022 - Sep 2023",
-    signal: "Chat CRM across web and mobile",
-    body: "Delivered Vue 2, Express, PostgreSQL, Socket, Firebase Cloud Messaging, WhatsApp API, CapacitorJS, and GCP architecture for property sales and customer-support workflows.",
+    signal: "Chat CRM on web and mobile",
+    body: "Built a chat CRM for property sales and support teams in Vue 2 and Express, with WhatsApp messaging, push notifications, and mobile and desktop builds through CapacitorJS and Electron.",
   },
   {
+    id: "gwc",
     role: "Frontend Engineer",
     company: "Growth and Wealth Capital",
     period: "Sep 2021 - Jun 2022",
-    signal: "First production CRM foundation",
-    body: "Developed Vue 2 CRM interfaces with Vuex, Vuetify, Tailwind, and WhatsApp API integrations for sales team communication.",
+    signal: "First production CRM",
+    body: "My first job after Hacktiv8: Vue 2 CRM screens for a sales team, wired to a third-party WhatsApp API.",
   },
 ];
 
 export const projects: Project[] = [
   {
-    name: "Lion Parcel Sender Dashboard & Website",
-    type: "Logistics web platform | Jun 2026 - Present",
+    slug: "liojastip",
+    context: "Work",
+    live: { label: "lionparcel.com/liojastip", href: "https://lionparcel.com/liojastip" },
+    name: "LioJastip",
+    company: "Lion Parcel",
+    period: "2026",
+    role: "Frontend Engineer",
+    type: "Order, billing and shipping app for jastip sellers",
+    category: "Frontend",
+    featured: true,
     description:
-      "Contributing sender-dashboard UI in Nuxt, migrating selected Vue SPA menus to Nuxt SSR, maintaining existing shipment flows, and integrating Midtrans Snap payments. Additional work covers localized public content, customer-chat integration, and responsive shipping-rate interfaces.",
-    stack: ["Nuxt 3", "Vue 3", "Vue 2", "TypeScript", "Pinia", "Tailwind CSS", "Midtrans", "Vitest"],
-    visual: {
-      variant: "website",
-      label: "lionparcel.com.ssr",
-      accent: "coral",
-    },
-  },
-  {
-    name: "Lion Parcel Jastip App Revamp",
-    type: "Seller and checkout application | In progress",
-    description:
-      "Contributing to an ongoing React/TypeScript revamp of the Jastip app, including seller workflows, payment-status synchronization, and interactive shipping-label previews. Uses typed routing, server-state management, form validation, and agentic coding with Jira-supported task tracking.",
-    stack: ["React", "TypeScript", "Vite", "TanStack Router", "TanStack Query", "Zustand", "Tailwind CSS", "Vitest"],
-    visual: {
-      variant: "commerce",
-      label: "jastip.revamp_in_progress",
-      accent: "amber",
-    },
-  },
-  {
-    name: "Real Estate Management",
-    type: "Developer operations system",
-    description:
-      "Land acquisition, permit tracking, construction progress, procurement, dashboards, and SSE status monitoring for property developers.",
-    stack: ["Next.js", "Express.ts", "TypeScript", "PostgreSQL", "SSE", "GCP"],
-    visual: {
-      variant: "operations",
-      label: "ops.system_preview",
-      accent: "mint",
-    },
-  },
-  {
-    name: "Amani Supplier",
-    type: "Material Management & Admin Platform | Mar 2024 - May 2024",
-    description:
-      "Internal admin platform for construction material inventory, product catalog maintenance, real-time contractor order tracking, and centralized logistics visibility for procurement and construction teams.",
+      "LioJastip lets jastip (personal shopper) sellers run their orders in one place. Orders arrive in WhatsApp groups, and the app turns them into invoices, payment tracking and Lion Parcel shipping labels. I worked on the React rebuild of the seller app and on the buyer checkout.",
+    problem:
+      "Before LioJastip, many sellers kept orders in chat threads or Excel and checked every transfer by hand. One seller quoted in the launch coverage used to start shipping on day seven or eight, and now starts on day six.",
+    contributions: [
+      "The paste-a-chat order flow. A seller pastes a WhatsApp conversation, checks the items the AI picked out, and fixes names or prices before saving.",
+      "Order management v2: a table on desktop, a separate layout on mobile, filters, bulk actions, and an order detail page that replaced the old expanding rows.",
+      "Billing with down payments, installments and settlement, including insurance rules, shipping adjustments and the seller's jastip fee.",
+      "The buyer checkout. Buyers open an order link, fill in their address, pick a courier and insurance, and pay, in installments if the seller allows it.",
+      "Thermal label preview with zoom and PDF export, and label printing for a batch of orders.",
+      "Some backend work on the service that reads WhatsApp groups: NLP context expansion, a configurable NLP endpoint, and turning AI parsing on per group.",
+      "Session handling so the same web app also runs inside the Lion Parcel mobile app through a WebView.",
+    ],
+    outcomes: [
+      "Estimated at four months. The core rebuild shipped in about three weeks.",
+      "Launched at IMBEX 2026 in Jakarta (27 to 29 November), where Lion Parcel demoed LioJastip at its booth.",
+    ],
     stack: [
-      "Next.js",
+      "React 19",
       "TypeScript",
-      "NestJS",
-      "PostgreSQL",
-      "Material UI",
-      "SSE",
-    ],
-    visual: {
-      variant: "supplier",
-      label: "inventory.preview",
-      accent: "aqua",
-    },
-  },
-  {
-    name: "Amani Contractor",
-    type: "Construction material commerce",
-    description:
-      "Contractor-facing purchasing flow connected to supplier inventory, real-time material tracking, clean backend architecture, and Xendit payment integration.",
-    stack: ["Next.js", "Golang", "Gin", "PostgreSQL", "Material UI", "Xendit"],
-    visual: {
-      variant: "commerce",
-      label: "contractor.checkout",
-      accent: "amber",
-    },
-  },
-  {
-    name: "HappyHomes CRM",
-    type: "Property sales CRM",
-    description:
-      "Order management, customer tracking, transaction dashboards, and real-time payment tracking designed to avoid conflicting sales operations.",
-    stack: ["React", "Express", "TanStack Query", "SSE", "PocketBase", "GCP"],
-    visual: {
-      variant: "crm",
-      label: "crm.pipeline",
-      accent: "mint",
-    },
-  },
-  {
-    name: "QC Mobile",
-    type: "On-site inspection app",
-    description:
-      "React Native app for construction quality checks, photo verification, mobile camera workflows, and backend inspection data processing.",
-    stack: ["React Native", "TypeScript", "Express", "PostgreSQL", "GCP"],
-    visual: {
-      variant: "mobile",
-      label: "mobile.qc_flow",
-      accent: "coral",
-    },
-  },
-  {
-    name: "Marketa Chat",
-    type: "CRM communication platform",
-    description:
-      "CRM web and mobile system with chat-based lead tracking, customer profiling, push notifications, and WhatsApp API communication.",
-    stack: [
-      "Vue 2",
-      "Express",
-      "Socket",
-      "Firebase",
-      "CapacitorJS",
-      "PostgreSQL",
-    ],
-    visual: {
-      variant: "chat",
-      label: "chat.crm_view",
-      accent: "aqua",
-    },
-  },
-  {
-    name: "AP2T / ACMT / RTR",
-    type: "Enterprise internal modules",
-    description:
-      "CRM, metering, route-base meter, and reporting modules integrated into host apps through micro-frontend architecture.",
-    stack: [
-      "Vue 3",
       "Vite",
-      "Module Federation",
-      "Tailwind",
-      "REST API",
-      "JWT",
+      "TanStack Router",
+      "TanStack Query",
+      "Zustand",
+      "React Hook Form",
+      "Zod",
+      "Tailwind CSS",
+      "Vitest",
+      "Google Maps",
+      "jsPDF",
+      "Node.js",
     ],
-    visual: {
-      variant: "modules",
-      label: "module.federation",
-      accent: "violet",
-    },
+    flow: [
+      "Orders posted in a WhatsApp group",
+      "AI parses the chat, the seller checks it",
+      "Invoice: down payment, installments, settlement",
+      "Buyer pays through the checkout link",
+      "Thermal label and Lion Parcel pickup",
+    ],
+    sources: [
+      { label: "LioJastip product page", href: "https://lionparcel.com/liojastip" },
+      {
+        label: "Lion Parcel at IMBEX 2026",
+        href: "https://lionparcel.com/info-seller/lion-parcel-di-imbex-2026",
+      },
+      {
+        label: "Launch coverage on investor.id",
+        href: "https://investor.id/business/463827/bisnis-jastip-terus-berkembang-lion-parcel-ambil-peluang",
+      },
+    ],
+  },
+  {
+    slug: "lion-parcel-website",
+    context: "Work",
+    live: { label: "lionparcel.com", href: "https://lionparcel.com" },
+    name: "lionparcel.com & Sender Dashboard",
+    company: "Lion Parcel",
+    period: "Jun 2026 - Present",
+    role: "Frontend Engineer",
+    type: "Public logistics website and sender dashboard",
+    category: "Frontend",
+    featured: true,
+    description:
+      "The public Lion Parcel site and the dashboard senders use to book and pay for shipments. Part of it is a legacy Vue 2 app and part is Nuxt 3 with SSR. Most of my tickets land in checkout and payments.",
+    problem:
+      "The site is two apps in one repository, a Vue 2 SPA and a Nuxt 3 SSR app, with feature flags deciding which one a visitor gets. A checkout change has to behave in both and cannot break orders people are placing that day.",
+    contributions: [
+      "Checkout and payment: pickup fees shown on their own line, voucher-adjusted totals, a courier tip that survives a refresh, and a clear error when the chosen pickup slot is gone.",
+      "Payment history and invoices in the sender dashboard, plus shipment history and claims.",
+      "Shipping rates and tracking, including the Malaysia site: local copy, i18n keys, default routes and weights, and an FAQ filtered by country.",
+      "Moving selected menus from the Vue SPA to Nuxt SSR, one menu at a time.",
+      "Live chat, login and reCAPTCHA fixes, and mobile performance work on landing-page banners.",
+    ],
+    outcomes: [
+      "I work ticket by ticket from Jira acceptance criteria, and each change goes to QA with smoke-test steps.",
+    ],
+    stack: ["Nuxt 3", "Vue 3", "Vue 2", "TypeScript", "Pinia", "Nuxt i18n", "Tailwind CSS", "Midtrans", "Unleash flags", "Vitest"],
+    flow: [
+      "Check rates on lionparcel.com",
+      "Book a shipment in the sender dashboard",
+      "Pay with Midtrans, vouchers and tips applied",
+      "Track it, or file a claim",
+    ],
+    sources: [{ label: "lionparcel.com", href: "https://lionparcel.com" }],
+  },
+  {
+    slug: "real-estate-management",
+    context: "Work",
+    name: "Real Estate Management",
+    company: "Amani Group Indonesia",
+    period: "2024 - 2025",
+    role: "Lead Fullstack Engineer",
+    type: "Operations system for a property developer",
+    category: "Full stack",
+    description:
+      "One system for a property developer's land acquisition, permits and housing licenses, construction progress per estate, and contractor procurement. Each module opens on an overview dashboard.",
+    contributions: [
+      "Led the build end to end, on a fully typed stack: Next.js and Express in TypeScript.",
+      "Modules for land acquisition, permit and license tracking, construction progress and procurement.",
+      "Live status updates and session checks over Server-Sent Events.",
+    ],
+    stack: ["Next.js", "Express", "TypeScript", "TanStack Query", "PostgreSQL", "SSE", "Material UI", "GCP"],
+  },
+  {
+    slug: "amani-sales-agent",
+    context: "Work",
+    name: "Amani Sales Agent",
+    company: "Amani Group Indonesia",
+    period: "Oct 2024 - Dec 2024",
+    role: "Lead Fullstack Engineer",
+    type: "Partner sales registration app",
+    category: "Full stack",
+    description:
+      "A web app for signing up and managing the partner agents who sell Amani's properties, used on phones as much as on desktop.",
+    contributions: [
+      "Registration and management of partner sales agents, with validation on every submission.",
+      "Go backend with Gin, split into repository, use case and controller layers.",
+      "Responsive Next.js frontend.",
+    ],
+    stack: ["Next.js", "TypeScript", "Golang", "Gin", "PostgreSQL", "GCP"],
+  },
+  {
+    slug: "amani-supplier",
+    context: "Work",
+    name: "Amani Supplier",
+    company: "Amani Group Indonesia",
+    period: "Mar 2024 - May 2024",
+    role: "Lead Fullstack Engineer",
+    type: "Material inventory and admin platform",
+    category: "Full stack",
+    description:
+      "The admin side of Amani's construction material supply: the product catalog contractors order from, stock, and live tracking of contractor orders.",
+    contributions: [
+      "Admin tools for uploading and maintaining the material catalog.",
+      "Live tracking of contractor orders over SSE, with one view of material logistics.",
+      "Next.js frontend and NestJS backend.",
+    ],
+    stack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "SSE", "Material UI"],
+  },
+  {
+    slug: "amani-contractor",
+    context: "Work",
+    name: "Amani Contractor",
+    company: "Amani Group Indonesia",
+    period: "Jun 2024 - Sep 2024",
+    role: "Lead Fullstack Engineer",
+    type: "Material ordering for contractors",
+    category: "Full stack",
+    description:
+      "A shop-style app where contractors order construction materials straight from the Amani Supplier catalog and pay through Xendit, often from the site on a phone.",
+    contributions: [
+      "Ordering flow connected to supplier stock.",
+      "Go and Gin backend with repository, use case and controller layers.",
+      "Xendit payments and mobile-friendly order tracking.",
+    ],
+    stack: ["Next.js", "Golang", "Gin", "PostgreSQL", "Xendit"],
+  },
+  {
+    slug: "happyhomes-crm",
+    context: "Work",
+    name: "HappyHomes CRM",
+    company: "HappyHomes",
+    period: "2023 - 2024",
+    role: "Lead Fullstack Engineer",
+    type: "Property sales CRM",
+    category: "Full stack",
+    description:
+      "The CRM HappyHomes' sales team used for house bookings, customers and payments. Payment status updates live, so two agents never act on stale data for the same booking.",
+    contributions: [
+      "Order management for house bookings and customer tracking.",
+      "Live payment tracking over Server-Sent Events.",
+      "Dashboards for sales progress, customer activity and transaction history.",
+    ],
+    stack: ["React", "Express", "TanStack Query", "SSE", "PostgreSQL", "PocketBase", "GCP"],
+  },
+  {
+    slug: "qc-mobile",
+    context: "Work",
+    name: "QC Mobile",
+    company: "HappyHomes",
+    period: "2023 - 2024",
+    role: "Lead Fullstack Engineer",
+    type: "On-site inspection app",
+    category: "Mobile",
+    description:
+      "A React Native app inspectors used on site to check house construction and attach photos as proof. I maintained and extended it, on both the app and its Express API.",
+    contributions: [
+      "Camera and photo verification screens in React Native.",
+      "Express endpoints that store inspection results and images.",
+      "Deployment and storage on GCP.",
+    ],
+    stack: ["React Native", "TypeScript", "Express", "PostgreSQL", "GCP"],
+  },
+  {
+    slug: "marketa-chat",
+    context: "Work",
+    name: "Marketa Chat",
+    company: "Marketa Technology Indonesia",
+    period: "2022 - 2023",
+    role: "Fullstack Engineer",
+    type: "Chat CRM for property sales",
+    category: "Full stack",
+    description:
+      "A CRM built around chat. Sales and support teams talk to leads over WhatsApp from inside the app and keep the customer profile next to the conversation.",
+    contributions: [
+      "Frontend and backend architecture in Vue 2 and Express.",
+      "WhatsApp API integration and push notifications through Firebase Cloud Messaging.",
+      "Mobile and desktop builds from the same web app with CapacitorJS and Electron.",
+    ],
+    stack: ["Vue 2", "Express", "Socket", "Firebase", "CapacitorJS", "Electron", "PostgreSQL"],
+  },
+  {
+    slug: "pln-micro-frontends",
+    context: "Work",
+    name: "AP2T, ACMT and RTR",
+    company: "PLN Icon Plus",
+    period: "2025 - 2026",
+    role: "Frontend Developer",
+    type: "Internal CRM, metering and reporting modules",
+    category: "Frontend",
+    description:
+      "Three internal systems rebuilt as Vue 3 micro-frontends: AP2T for customer relations, ACMT for meter reading and route-based meter data, and RTR for financial ledgers and reports.",
+    contributions: [
+      "Modules loaded into a host app with Module Federation, so each can ship on its own.",
+      "Authenticated API calls and image fetching with bearer tokens, plus blob URL cleanup for media-heavy screens.",
+      "Data tables and charts for the financial reporting screens.",
+    ],
+    stack: ["Vue 3", "TypeScript", "Vite", "Module Federation", "Tailwind", "Ant Design Vue", "JWT"],
+  },
+  {
+    slug: "lion-parcel-articles",
+    context: "Work",
+    name: "Article categories, likes and comments",
+    company: "Lion Parcel",
+    period: "Aug 2026 - Dec 2026",
+    role: "Frontend Engineer",
+    type: "Feature across the internal CMS, Go API and website",
+    category: "Full stack",
+    description:
+      "Lion Parcel publishes articles, events and tips on its website, managed from an internal CMS. I built categories, likes and comments for them end to end: the CMS screens, the Go API, and the database migrations.",
+    contributions: [
+      "CMS: list, create and edit article categories, assign a category to each article, and switch likes and comments on or off per article.",
+      "CMS: a moderation screen for comments, plus fixes to author management (language labels, search that cancels stale requests when paging).",
+      "Go API: public endpoints for likes and paginated comments, comment submission for signed-in customers behind a new customer-token middleware, and moderation endpoints.",
+      "Go API: category validation and filtering, and the SQL migrations behind all of it, ordered so they run cleanly on release.",
+    ],
+    stack: ["Vue", "Go", "PostgreSQL", "REST API", "JWT", "Clean Architecture"],
+  },
+  {
+    slug: "tumbuh",
+    context: "Freelance",
+    live: { label: "tumbuh.coorvo.com", href: "https://tumbuh.coorvo.com/id" },
+    name: "Tumbuh",
+    company: "PT Coorvo (freelance)",
+    period: "Jun 2026 - Jul 2026",
+    role: "Frontend contributor",
+    type: "Professional network",
+    category: "Frontend",
+    description:
+      "Tumbuh is a professional network: profiles, posts, connections, jobs and freelance work, in Indonesian and English. I contributed frontend features to the Next.js app as a freelancer.",
+    contributions: [
+      "Route-based language switching with next-intl, so /id and /en serve the whole UI in that language, with a localized 404 and no doubled locale after login.",
+      "Links and hashtags inside posts: URLs become safe links, and hashtags open a search on the explore page in the right language.",
+      "Visibility options when creating a post.",
+      "Smaller fixes from PR review, such as the profile hover badge layout and comments in closed threads.",
+    ],
+    stack: ["Next.js 15", "TypeScript", "next-intl", "Tailwind CSS", "Radix UI", "React Hook Form", "Zod", "Bun", "Vitest", "Playwright"],
+    sources: [{ label: "tumbuh.coorvo.com", href: "https://tumbuh.coorvo.com/id" }],
+  },
+  {
+    slug: "motor-care",
+    context: "Personal MVP",
+    name: "Motor Care",
+    company: "Personal project",
+    period: "2026",
+    role: "Solo developer",
+    type: "Motorbike maintenance app with its own API",
+    category: "Mobile",
+    description:
+      "A personal Android app that works like a health dashboard for a motorbike: log the odometer, see which service is due, and get a reminder before it is late. Data stays on the phone; a small API handles accounts.",
+    contributions: [
+      "Garage with several bikes, odometer history and an accent color per bike.",
+      "Maintenance schedules by distance, time or both, with statuses from fine to overdue, and service history.",
+      "Local notifications and sync to the phone's calendar, without losing reminders when permissions are denied.",
+      "A generic 3D bike preview that only loads when opened.",
+      "Separate NestJS API with Prisma and PostgreSQL for register, login and refresh tokens.",
+    ],
+    stack: ["React Native", "Expo", "TypeScript", "Zustand", "MMKV", "React Native Paper", "NestJS", "Prisma", "PostgreSQL"],
+  },
+  {
+    slug: "pocketflow",
+    context: "Personal MVP",
+    name: "PocketFlow",
+    company: "Personal project",
+    period: "2026",
+    role: "Solo developer",
+    type: "Local-first finance tracker",
+    category: "Mobile",
+    description:
+      "A personal finance tracker for Rupiah accounts that runs on Android, iOS and the web. Everything stays on the device: no login and no bank credentials.",
+    contributions: [
+      "Accounts, transactions with search and filters, bills by due date, and monthly insights.",
+      "JSON backup with a preview before restoring, and CSV export.",
+      "Two Android build variants; the experimental one can read bank notifications, only after the user opts in.",
+    ],
+    stack: ["Expo", "Expo Router", "React Native", "TypeScript", "AsyncStorage", "Bun"],
+  },
+  {
+    slug: "tugashub",
+    context: "Personal MVP",
+    name: "TugasHub",
+    company: "Personal project",
+    period: "2026",
+    role: "Solo developer",
+    type: "Duty scheduling for a place of worship",
+    category: "Full stack",
+    description:
+      "A tool I built for my own community to plan who does which volunteer duty each week. It started as a script and grew into one workspace that runs in the browser, on desktop and on Android.",
+    contributions: [
+      "Rotation suggestions read straight from the existing Excel workbook. The file is processed in the browser and never uploaded or changed.",
+      "Group and area assignment, an assignment slip editor, ready-to-copy reminder messages and a QR code generator.",
+      "A map editor with place search, Google Maps pins and area boundaries, exported as a two-page PDF.",
+      "One Next.js codebase shipped as a website, an Electron desktop app and an Android APK through Capacitor.",
+      "Backend on Hono, Bun and Prisma with JWT sign-in and per-menu permissions.",
+    ],
+    stack: ["Next.js", "TypeScript", "Electron", "Capacitor", "Hono", "Bun", "Prisma", "PostgreSQL", "Google Maps"],
+  },
+];
+
+export const journeyStops: JourneyStop[] = [
+  {
+    id: "gwc",
+    year: "2021",
+    title: "First job, first CRM",
+    org: "Growth and Wealth Capital",
+    kind: "role",
+    summary: "Straight out of the Hacktiv8 bootcamp, building Vue 2 CRM screens for a sales team.",
+    points: ["Vuex and Vuetify screens", "WhatsApp API for sales messages"],
+    tech: ["Vue 2", "Vuex", "Vuetify", "Tailwind"],
+  },
+  {
+    id: "marketa",
+    year: "2022",
+    title: "Chat CRM, web to mobile",
+    org: "Marketa Technology Indonesia",
+    kind: "role",
+    summary: "First full-stack role. Express APIs, a Vue app, and the same app packaged for phones and desktop.",
+    points: ["Lead tracking inside chat", "Push notifications", "CapacitorJS and Electron builds"],
+    tech: ["Vue 2", "Express", "Socket", "Firebase", "PostgreSQL"],
+    projectSlug: "marketa-chat",
+  },
+  {
+    id: "happyhomes",
+    year: "2023",
+    title: "Leading a team",
+    org: "HappyHomes",
+    kind: "role",
+    summary: "First lead role: the property sales CRM and the site inspection app.",
+    points: ["Live payment status over SSE", "React Native QC app", "Sales dashboards"],
+    tech: ["React", "React Native", "Express", "SSE", "PostgreSQL"],
+    projectSlug: "happyhomes-crm",
+  },
+  {
+    id: "amani",
+    year: "2024",
+    title: "Real estate and construction",
+    org: "Amani Group Indonesia",
+    kind: "role",
+    summary: "Four apps for one developer: operations, partner sales, material supply and contractor ordering.",
+    points: ["REM platform", "Supplier and contractor apps", "Go services and Xendit"],
+    tech: ["Next.js", "NestJS", "Golang", "PostgreSQL", "GCP"],
+    projectSlug: "real-estate-management",
+  },
+  {
+    id: "pln",
+    year: "2025",
+    title: "Enterprise micro-frontends",
+    org: "PLN Icon Plus",
+    kind: "role",
+    summary: "Vue 3 modules for CRM, metering and reporting, plugged into one host app.",
+    points: ["Module Federation", "Shared UI patterns across teams"],
+    tech: ["Vue 3", "Vite", "Module Federation"],
+    projectSlug: "pln-micro-frontends",
+  },
+  {
+    id: "lion-parcel",
+    year: "2026",
+    title: "Logistics at Lion Parcel",
+    org: "Lion Parcel",
+    kind: "role",
+    summary: "lionparcel.com and the sender dashboard, worked ticket by ticket with coding agents.",
+    points: ["Checkout and payments", "Malaysia site", "Vue SPA to Nuxt SSR"],
+    tech: ["Nuxt 3", "Vue 3", "TypeScript", "Midtrans"],
+    projectSlug: "lion-parcel-website",
+  },
+  {
+    id: "imbex",
+    year: "Nov 2026",
+    title: "LioJastip goes live at IMBEX",
+    org: "Lion Parcel",
+    kind: "milestone",
+    summary: "Four months on the plan, about three weeks in practice. LioJastip launches at IMBEX 2026 in Jakarta.",
+    points: ["Paste-a-chat orders", "Installments and payment sync", "Buyer checkout and labels"],
+    tech: ["React", "TypeScript", "TanStack", "Zustand"],
+    projectSlug: "liojastip",
+  },
+];
+
+export const workSteps: WorkStep[] = [
+  {
+    title: "Jira before the editor",
+    body: "I read the story, the acceptance criteria and the Figma first, and ask the PM when a criterion can be read two ways.",
+    tools: ["Jira", "Atlassian MCP", "Figma"],
+  },
+  {
+    title: "Find every place the change lands",
+    body: "GitNexus and Serena show the callers and flows a change touches. With a Vue SPA and a Nuxt app side by side, that is how I avoid fixing one and breaking the other.",
+    tools: ["GitNexus", "Serena"],
+  },
+  {
+    title: "Let the agent write the first draft",
+    body: "Codex, OpenCode or Claude writes the first version and the tests. I keep it inside the ticket and delete anything it adds on its own.",
+    tools: ["Codex", "OpenCode", "Claude", "ponytail"],
+  },
+  {
+    title: "Review it like a stranger's PR",
+    body: "I read the diff line by line, run the unit tests, and click through it on desktop and on a phone.",
+    tools: ["Vitest", "Browser checks", "Code review"],
+  },
+  {
+    title: "Give QA something to follow",
+    body: "Each change goes out with the acceptance criteria mapped to what changed and smoke-test steps QA can run.",
+    tools: ["AC traceability", "Smoke tests"],
   },
 ];
 
 export const stackGroups: StackGroup[] = [
   {
     label: "Frontend",
-    icon: "frontend",
-    items: [
-      "React",
-      "Next.js",
-      "Nuxt 3",
-      "Vue.js",
-      "TypeScript",
-      "Tailwind",
-      "Pinia",
-      "Vuex",
-      "TanStack Router",
-      "TanStack Query",
-      "Zustand",
-      "React Hook Form",
-      "Zod",
-      "Material UI",
-      "Ant Design Vue",
-      "Vite",
-    ],
+    items: ["React", "Next.js", "Nuxt 3", "Vue.js", "TypeScript", "Tailwind", "TanStack Router", "TanStack Query", "Zustand", "Pinia", "React Hook Form", "Zod", "Vite"],
   },
   {
     label: "Backend",
-    icon: "backend",
-    items: [
-      "Node.js",
-      "Express.js",
-      "NestJS",
-      "Golang",
-      "Gin",
-      "REST API",
-      "Clean Architecture",
-    ],
+    items: ["Node.js", "Express", "NestJS", "Golang", "Gin", "REST API", "Server-Sent Events"],
   },
   {
-    label: "Mobile & Desktop",
-    icon: "mobile",
-    items: [
-      "React Native",
-      "CapacitorJS",
-      "Electron",
-      "Firebase Cloud Messaging",
-    ],
+    label: "Mobile",
+    items: ["React Native", "CapacitorJS", "Electron", "Firebase Cloud Messaging"],
   },
   {
-    label: "Cloud & Data",
-    icon: "cloud",
-    items: [
-      "PostgreSQL",
-      "PocketBase",
-      "CouchDB",
-      "GCP",
-      "Docker",
-      "Xendit",
-      "Midtrans",
-      "JWT",
-      "OAuth",
-    ],
+    label: "Data and cloud",
+    items: ["PostgreSQL", "PocketBase", "GCP", "Docker", "Midtrans", "Xendit", "JWT", "OAuth"],
   },
   {
-    label: "Testing & Quality",
-    icon: "frontend",
-    items: ["Vitest", "Jest", "Cypress", "ESLint", "Prettier"],
+    label: "Quality",
+    items: ["Vitest", "Jest", "Cypress", "ESLint", "Lighthouse"],
   },
   {
-    label: "Engineering Workflow",
-    icon: "cloud",
-    items: ["Git", "GitHub", "GitLab", "Jira", "Agentic Coding", "Codex", "GPT", "Gemini", "Agile", "Scrum"],
+    label: "Agentic workflow",
+    items: ["Codex", "OpenCode", "Claude", "GitNexus", "Serena", "MCP", "Jira"],
   },
 ];
 
 export const achievements: Achievement[] = [
   {
-    year: "2026 - Present",
-    title: "Sender Dashboard, SSR Migration & Payments",
+    year: "2026",
+    title: "LioJastip rebuild launched at IMBEX 2026",
     description:
-      "Contributing to Lion Parcel's sender dashboard and selected-menu migration from Vue SPA to Nuxt SSR while supporting existing shipping and payment experiences.",
+      "Frontend work on the React rebuild of LioJastip (seller app and buyer checkout). Estimated at four months, the core shipped in about three weeks and launched at IMBEX 2026 (27 to 29 November, JICC Senayan).",
     contribution:
-      "Built Nuxt sender-dashboard interfaces, maintained SPA shipment flows, and integrated Midtrans Snap payment handling. Also contributing to the in-progress Jastip app revamp with React/TypeScript, automated tests, and agentic coding supported by Jira task tracking.",
+      "Paste-a-chat order flow, order management v2, billing with down payments and installments, buyer checkout, payment sync and thermal labels, built with coding agents and line-by-line review.",
+  },
+  {
+    year: "2026 - Present",
+    title: "lionparcel.com and sender dashboard",
+    description: "Frontend work on the public site and sender dashboard, split between a Vue 2 SPA and Nuxt 3 SSR.",
+    contribution:
+      "Checkout and payments, payment history, claims, the Malaysia site and selected-menu SSR migration, delivered against Jira acceptance criteria.",
   },
   {
     year: "2025",
-    title: "Reliable Data Migration",
-    description:
-      "Migrated operational CRM data from PocketBase into PostgreSQL through an ETL pipeline while preserving record consistency and data integrity.",
-    contribution:
-      "Designed the data mapping and transformation flow, validated migrated records, and reconciled relationships between the source and destination databases.",
+    title: "PocketBase to PostgreSQL migration",
+    description: "Moved operational CRM data from PocketBase to PostgreSQL through an ETL pipeline.",
+    contribution: "Designed the mapping and transformation, validated migrated records and reconciled relationships.",
   },
   {
     year: "2025 - 2026",
-    title: "Scalable Micro-Frontend Architecture",
-    description:
-      "Introduced a modular frontend architecture for enterprise CRM, metering, route management, and reporting platforms at PLN Icon Plus.",
-    contribution:
-      "Implemented Vue 3 and Vite modules with Module Federation, integrated them into host applications, and standardized reusable UI and API integration patterns.",
-  },
-  {
-    year: "2024 - 2025",
-    title: "Real-Time Transaction Tracking",
-    description:
-      "Architected SSE-based payment and construction-material tracking to keep operational teams aligned and reduce conflicting transaction updates.",
-    contribution:
-      "Designed the real-time event flow, connected backend status changes to frontend dashboards, and delivered live visibility for payment and material-order operations.",
+    title: "Micro-frontends at PLN Icon Plus",
+    description: "CRM, metering and reporting rebuilt as Vue 3 modules loaded through Module Federation.",
+    contribution: "Built the modules and the shared UI and API patterns they use.",
   },
   {
     year: "2023 - 2025",
-    title: "Engineering Leadership & Mentorship",
-    description:
-      "Led full-stack engineering delivery across CRM, real-estate operations, supplier, contractor, and mobile quality-control products.",
-    contribution:
-      "Set technical direction, reviewed implementation quality, coordinated frontend and backend work, and mentored junior developers in clean code and maintainable architecture.",
+    title: "Leading teams",
+    description: "Lead engineer on CRM, real estate, supplier, contractor and mobile QC products.",
+    contribution: "Set technical direction, reviewed code, coordinated frontend and backend work and mentored junior developers.",
   },
 ];
 
-export const journeyNodes: JourneyNode[] = [
-  {
-    id: "marketa-chat",
-    year: "2022",
-    title: "Marketa Chat",
-    stack: "Vue / Express",
-    description:
-      "CRM communication platform for property sales and customer support.",
-    details: [
-      "Built chat-based lead tracking and customer profiling workflows.",
-      "Integrated Firebase Cloud Messaging and WhatsApp API communication.",
-      "Converted the web app into cross-platform mobile delivery with CapacitorJS.",
-    ],
-    tech: [
-      "Vue 2",
-      "Express",
-      "Socket",
-      "Firebase",
-      "CapacitorJS",
-      "PostgreSQL",
-    ],
-    color: "#7dd3fc",
-    position: [-3.25, -0.28, 0.35],
-    shape: "box",
-  },
-  {
-    id: "qc-mobile",
-    year: "2023",
-    title: "QC Mobile",
-    stack: "React Native",
-    description:
-      "Mobile quality-control app for construction site inspection and photo verification.",
-    details: [
-      "Supported on-site building QC audits from project locations.",
-      "Connected inspection findings to backend services and real estate operations.",
-      "Implemented mobile camera and verification workflows with TypeScript.",
-    ],
-    tech: ["React Native", "TypeScript", "Express", "PostgreSQL", "GCP"],
-    color: "#fb7185",
-    position: [-1.95, 0.28, -0.35],
-    shape: "mobile",
-  },
-  {
-    id: "happyhomes-crm",
-    year: "2024",
-    title: "HappyHomes CRM",
-    stack: "React / SSE",
-    description:
-      "Property CRM for bookings, customer tracking, dashboarding, and payment monitoring.",
-    details: [
-      "Built order management and customer tracking for property sales operations.",
-      "Implemented real-time payment tracking with Server-Sent Events.",
-      "Created dashboard views for transactions, sales progress, and customer activity.",
-    ],
-    tech: [
-      "React",
-      "Express",
-      "TanStack Query",
-      "SSE",
-      "PostgreSQL",
-      "PocketBase",
-    ],
-    color: "#f8d66d",
-    position: [-0.65, -0.16, 0.45],
-    shape: "octa",
-  },
-  {
-    id: "real-estate-management",
-    year: "2024",
-    title: "REM Platform",
-    stack: "Next / SSE",
-    description:
-      "Real estate management system for developer operations from land to procurement.",
-    details: [
-      "Covered land acquisition, permits, construction progress, and procurement workflows.",
-      "Used typed frontend and backend architecture for maintainability.",
-      "Enabled real-time authentication and status monitoring with SSE.",
-    ],
-    tech: ["Next.js", "Express.ts", "TypeScript", "PostgreSQL", "SSE", "GCP"],
-    color: "#7ef7b9",
-    position: [0.75, 0.34, -0.28],
-    shape: "sphere",
-  },
-  {
-    id: "amani-supplier",
-    year: "2024",
-    title: "Amani Supplier",
-    stack: "Next / NestJS",
-    description:
-      "Material Management & Admin Platform for construction inventory and contractor operations.",
-    details: [
-      "Built the admin system for uploading and maintaining product catalogs available to contractors.",
-      "Tracked contractor material orders in real time with a centralized logistics and supply-flow view.",
-      "Improved inventory visibility and coordination between procurement and construction teams.",
-    ],
-    tech: [
-      "Next.js",
-      "TypeScript",
-      "NestJS",
-      "PostgreSQL",
-      "Material UI",
-      "SSE",
-    ],
-    color: "#38bdf8",
-    position: [2.0, -0.14, 0.32],
-    shape: "modules",
-  },
-  {
-    id: "micro-fe",
-    year: "2025",
-    title: "AP2T / ACMT / RTR",
-    stack: "Vue 3 / Vite",
-    description:
-      "Enterprise internal modules integrated into host applications through micro-frontend architecture.",
-    details: [
-      "Integrated CRM, metering, route management, and reporting modules.",
-      "Standardized reusable UI patterns for enterprise frontend teams.",
-      "Optimized internal applications for high-traffic operational users.",
-    ],
-    tech: ["Vue 3", "Vite", "Module Federation", "Tailwind", "REST API", "JWT"],
-    color: "#a78bfa",
-    position: [3.25, 0.2, -0.22],
-    shape: "modules",
-  },
-  {
-    id: "lion-parcel-ssr",
-    year: "2026",
-    title: "Lion Parcel Web",
-    stack: "Nuxt / Vue / React",
-    description:
-      "Sender-dashboard UI, selected-menu SPA-to-SSR migration, shipment maintenance, payments, and an ongoing Jastip app revamp.",
-    details: [
-      "Built Nuxt sender-dashboard interfaces and migrated selected menus from the existing Vue SPA to Nuxt SSR.",
-      "Maintained existing SPA shipment flows and integrated Midtrans Snap payment handling.",
-      "Contributed localized content, Yellow.ai customer chat, reCAPTCHA fixes, and responsive Malaysia shipping-rate UI.",
-      "Currently contributing to the React/TypeScript Jastip app revamp, including payment-status synchronization and shipping-label previews.",
-      "Used agentic coding and Jira-supported task tracking, alongside unit tests and desktop/mobile browser checks.",
-    ],
-    tech: ["Nuxt 3", "Vue 3", "Vue 2", "React", "TypeScript", "Midtrans", "Vitest", "Jira"],
-    color: "#fb7185",
-    position: [4.45, -0.05, 0.34],
-    shape: "sphere",
-  },
-];
+export const certification = {
+  name: "Full Stack JavaScript Immersive",
+  issuer: "Hacktiv8",
+  period: "Jun 2021 - Sep 2021",
+  summary: "The full-time bootcamp where I started. Three months later I had my first frontend job.",
+};
 
 export const cvFiles = {
   pdf: "/cv/nicholas-fortune-cv.pdf",
@@ -515,3 +664,7 @@ export const profileLinks = {
   linkedin: "https://www.linkedin.com/in/nicholas-fortune/",
   whatsapp: "https://wa.me/6287741029000",
 };
+
+export function getProject(slug: string) {
+  return projects.find((project) => project.slug === slug);
+}

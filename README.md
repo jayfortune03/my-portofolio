@@ -10,7 +10,7 @@ Live site: https://www.nf-dev.srvhm.my.id/
 - React
 - TypeScript
 - Tailwind CSS
-- Material UI
+- shadcn/ui (Radix primitives) and Lucide icons
 - Framer Motion
 - Three.js with `@react-three/fiber` and `@react-three/drei`
 
@@ -31,13 +31,16 @@ Live site: https://www.nf-dev.srvhm.my.id/
 
 ```txt
 app/
+  api/assistant/route.ts
   components/
-    CodeScene.tsx
-    CodeSceneFallback.tsx
-    PortfolioPage.tsx
+    assistant/  journey/  projects/  sections/  site/  ui/
     SocialPreviewImage.tsx
   data/
     portfolio.ts
+    assistantTraining.ts
+  projects/[slug]/page.tsx
+  sitemap.ts
+  robots.ts
   globals.css
   layout.tsx
   opengraph-image.tsx

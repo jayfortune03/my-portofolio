@@ -1,42 +1,39 @@
 # app/components
 
 ## OVERVIEW
-All client UI for the single-page portfolio. It earned its own file (score ~8, separate area) because of its section-folder layout, memo/export conventions, and tight coupling to `app/globals.css`.
+All UI for the portfolio, grouped by role. It has its own file because of the server/client split, the motion and 3D rules, and the token coupling with `app/globals.css` and `DESIGN.md`.
 
 ## STRUCTURE
 ```
 components/
-├── PortfolioPage.tsx        # owns ALL page state: theme, active section, mobile menu, 3D gating
-├── CodeScene.tsx            # R3F 3D journey (default export, dynamic ssr:false)
-├── CodeSceneFallback.tsx    # static fallback + dynamic() loading placeholder
-├── PortfolioAssistant.tsx   # chat widget -> POST /api/assistant (default export, dynamic ssr:false)
-├── SocialPreviewImage.tsx   # JSX for next/og ImageResponse (OG + Twitter routes)
-├── shared/                  # SectionHeading, fadeUp variants
-└── <section>/               # hero, journey, projects, stack, certification, impact, contact, navigation
+├── site/        # SiteHeader (client: active nav, mobile Sheet, scroll progress), SiteFooter, ThemeToggle (+ themeInitScript), MotionProvider, Reveal
+├── sections/    # Hero, FeaturedWork, HowIWork (client), StackAndContact, SectionHeading; mostly server components
+├── journey/     # CareerJourney (client: pinned scroll + 2D fallback), JourneyScene (R3F, default export, dynamic ssr:false)
+├── projects/    # ProjectsExplorer (client filter), FlowDiagram (client, scroll-filled route)
+├── assistant/   # AssistantLauncher (client) -> PortfolioAssistant (default export, loaded on first click)
+├── ui/          # shadcn/ui anatomy: button (cva), sheet (Radix Dialog)
+└── SocialPreviewImage.tsx  # JSX for next/og (OG + Twitter routes)
 ```
 
 ## WHERE TO LOOK
 | Task | Location | Notes |
 |------|----------|-------|
-| Add/reorder a page section | `PortfolioPage.tsx` render + `navLinks` in `app/data/portfolio.ts` | section `id` must equal `navLinks.href.slice(1)` for active-nav tracking |
-| Theme colors (MUI) | `makeTheme()` in `PortfolioPage.tsx` | CSS-side colors live in `globals.css` |
-| 3D on/off rules | `PortfolioPage.tsx` `updateRichScenePreference` | WebGL + no reduced-motion + >767px + >4 cores + >4GB memory |
-| 3D pause offscreen | `sceneInView` via IntersectionObserver on `heroVisualRef` | passed through `HeroSection` forwardRef |
-| Chat link safety | `PortfolioAssistant.tsx` `SAFE_INTERNAL_ACTION_PREFIXES` / `SAFE_EXTERNAL_ACTION_HOSTS` | server-suggested actions are dropped if not allow-listed |
-| Project card visuals | `projects/ProjectPreview.tsx` + `.project-preview-*` in `globals.css` | |
+| Add a home section | `app/page.tsx` + `navLinks` in `app/data/portfolio.ts` | section `id` must equal the nav hash for active-nav tracking |
+| 3D on/off rules | `journey/CareerJourney.tsx` `canRenderScene` | >=1024x640, WebGL, no reduced motion, >4 cores, >4GB memory |
+| Camera path / parcels | `journey/JourneyScene.tsx` | camera follows `curve.getPoint(progress)`; stop i sits at t = i/(n-1) |
+| Theme colours | `app/globals.css` `:root` / `.dark` tokens | 3D palette is duplicated in `JourneyScene.tsx` (WebGL cannot read CSS vars) |
+| Chat link safety | `assistant/PortfolioAssistant.tsx` `SAFE_*` | server-suggested actions are dropped if not allow-listed |
 
 ## CONVENTIONS
-- Section files: `function XSectionComponent()` + `export const XSection = memo(XSectionComponent)` (named export). Hero adds `memo(forwardRef(...))`.
-- Default exports ONLY for `next/dynamic` targets (`CodeScene`, `PortfolioAssistant`) and `PortfolioPage`.
-- Every interactive file starts with `"use client"`. `SocialPreviewImage` must stay server/OG-safe (no hooks, no MUI, inline styles only).
-- Sections read content directly from `../../data/portfolio`; no props drilling of content, only UI state from `PortfolioPage`.
-- Styling = Tailwind utilities for layout + semantic classes (`site-nav-*`, `assistant-*`, `scene-*`, `journey-*`, `project-*`) defined in `globals.css`.
-- Markup is written dark-first (`text-white`, `#7ef7b9`); light mode is applied by `.portfolio-shell[data-theme="light"] ...` overrides in `globals.css`.
-- Entry animations reuse `fadeUp` from `shared/animation.ts` with `whileInView` + `viewport={{ once: true }}`.
+- Server components by default; add `"use client"` only for state, scroll or browser APIs.
+- Framer Motion runs under `LazyMotion strict`: use `m.*`, never `motion.*` (strict mode throws).
+- `MotionConfig reducedMotion="user"` is global; scroll-linked effects must also have a static path (see `TimelineJourney`).
+- Imports use the `@/` alias (`@/app/...`, `@/lib/utils`).
+- Colours come from tokens (`bg-primary`, `text-muted-foreground`, `bg-milestone`); `milestone` (amber) is only for launch markers.
+- Tap targets are at least 44px (`h-11`, `size-11`).
 
 ## ANTI-PATTERNS
-- Do not add hardcoded colors without a matching `[data-theme="light"]` override; light mode will break silently.
-- Do not import `three` / R3F outside `CodeScene.tsx`; that would pull the 3D bundle into the main chunk.
-- Do not import `app/data/assistantTraining.ts` here; it stays server-only to keep the client bundle small.
-- Do not render server-provided hrefs in the assistant without `isSafeActionHref`.
-- Do not lift new state into sections; scroll/resize listeners belong in `PortfolioPage` (rAF-throttled, passive).
+- Do not import `three` / R3F outside `journey/JourneyScene.tsx`.
+- Do not import `app/data/assistantTraining.ts` here; it is server-only.
+- No glass/blur, grid backgrounds, glows, accent outlines on cards or em dashes in copy (antislop rules, see `DESIGN.md`).
+- No numbers or claims without a source in `app/data/portfolio.ts`.

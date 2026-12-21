@@ -5,18 +5,20 @@
 **Branch:** main
 
 ## OVERVIEW
-Single-page portfolio for Nicholas Fortune: Next.js 15 App Router + React 19 + TypeScript, styled with Tailwind v4 + MUI 7, animated with Framer Motion, 3D journey via three / R3F / drei, plus an OpenAI-backed Q&A assistant with local fallback. Deployed on Vercel.
+Portfolio for Nicholas Fortune: Next.js 15 App Router + React 19 + TypeScript, Tailwind v4 + shadcn/ui (Radix), Framer Motion (LazyMotion), a scroll-driven 3D journey via three / R3F / drei, one static case-study page per project, plus an OpenAI-backed Q&A assistant with local fallback. Deployed on Vercel. Visual direction and antislop rules live in `DESIGN.md`.
 
 ## STRUCTURE
 ```
 my-portofolio/
 ├── app/
 │   ├── api/assistant/route.ts   # POST chat endpoint: rate limit, safety filter, OpenAI Responses API, local FAQ fallback
-│   ├── components/              # all client UI (see app/components/AGENTS.md)
+│   ├── components/              # all UI, server-first (see app/components/AGENTS.md)
+│   ├── projects/[slug]/page.tsx # SSG case studies, metadata + JSON-LD per project
+│   ├── sitemap.ts / robots.ts   # SEO routes built from projects
 │   ├── data/
-│   │   ├── portfolio.ts         # single source of truth for site content (imported by 13 files)
+│   │   ├── portfolio.ts         # single source of truth: projects, journeyStops, workSteps, stack, links
 │   │   └── assistantTraining.ts # server-only assistant knowledge (route.ts is the only importer)
-│   ├── globals.css              # ~1600 lines: theme vars, semantic classes, light-mode overrides
+│   ├── globals.css              # Tailwind v4 theme tokens (light :root, .dark), route-line motif, keyframes
 │   ├── layout.tsx               # metadata/SEO, canonical URL resolution, Vercel Analytics
 │   ├── opengraph-image.tsx / twitter-image.tsx  # next/og routes rendering SocialPreviewImage
 │   └── icon.svg
@@ -28,7 +30,7 @@ my-portofolio/
 ## WHERE TO LOOK
 | Task | Location | Notes |
 |------|----------|-------|
-| Edit projects, experience, stack, links, journey nodes | `app/data/portfolio.ts` | UI and assistant both read it |
+| Edit projects, experience, stack, links, journey stops | `app/data/portfolio.ts` | UI, case pages, sitemap and assistant all read it |
 | Change what the chatbot knows | `app/data/assistantTraining.ts` | `websiteStructure`, `stackKnowledge`, `projectTraining`, `assistantTrainingRules` |
 | Chatbot prompt, limits, fallback intents | `app/api/assistant/route.ts` | constants at top; `getLocalIntents()` is the keyword FAQ |
 | SEO title/description/keywords | `app/layout.tsx` | OG/Twitter images are routes, not static files |
@@ -39,18 +41,18 @@ my-portofolio/
 ## CODE MAP
 | Symbol | Type | Location | Refs | Role |
 |--------|------|----------|------|------|
-| `portfolio.ts` exports (`projects`, `journeyNodes`, `navLinks`, `cvFiles`, `profileLinks`...) | data | app/data/portfolio.ts | 13 importers | content source of truth |
+| `portfolio.ts` exports (`projects`, `journeyStops`, `workSteps`, `navLinks`, `cvFiles`, `profileLinks`...) | data | app/data/portfolio.ts | most components | content source of truth |
 | `POST` | route handler | app/api/assistant/route.ts | client fetch | assistant API, `runtime = "nodejs"` |
 | `getLocalAnswer` / `getLocalIntents` | fn | app/api/assistant/route.ts | 4 call sites | no-key / failure fallback |
 | `isSensitiveAssistantQuestion` | fn | app/api/assistant/route.ts | 1 | short-circuits secret/prompt-injection asks |
-| `PortfolioPage` | component | app/components/PortfolioPage.tsx | app/page.tsx | page shell + all UI state |
+| `Home` | page | app/page.tsx | route `/` | server-rendered section composition |
 | `middleware` | middleware | middleware.ts | all paths | SPA-style catch-all rewrite |
 
 ## CONVENTIONS
-- Import with relative paths (`../../data/portfolio`); the `@/*` alias exists but is unused.
+- Import with the `@/` alias (`@/app/data/portfolio`, `@/lib/utils`).
 - `/api/assistant` response shape: `{ answer, actions?, source: "openai" | "local" | "safety", model? }`; errors are `{ error }` with 400/413/415/429. All responses go through `assistantJson()` (`no-store`, `nosniff`).
 - Assistant degrades, never fails: missing `OPENAI_API_KEY`, timeout (10s), non-OK, or empty output all fall back to `getLocalAnswer`.
-- Content claims follow `assistantTrainingRules`: official Lion Parcel title is Frontend Engineer, selected-menu migration is partial, Jastip revamp is ongoing.
+- Content claims follow `assistantTrainingRules`: official Lion Parcel title is Frontend Engineer, selected-menu migration is partial, LioJastip launched at IMBEX 2026 (frontend role on a team).
 - Commits use conventional prefixes (`feat(scope):`, `fix:`, `perf:`, `refactor(scope):`, `docs:`).
 
 ## ANTI-PATTERNS (THIS PROJECT)
@@ -62,7 +64,7 @@ my-portofolio/
 
 ## UNIQUE STYLES
 - Bilingual assistant: English default, Indonesian when the visitor uses it; plain text only, no Markdown.
-- Dark-first theme; light mode is CSS overrides keyed on `data-theme` (see `app/components/AGENTS.md`).
+- Dark-first theme via `.dark` on `<html>` (set before paint by `themeInitScript`); tokens in `app/globals.css`.
 
 ## COMMANDS
 ```bash
@@ -78,5 +80,5 @@ No test suite exists; `lint` + `build` are the quality gate.
 - Env: `OPENAI_API_KEY`, optional `OPENAI_MODEL` (default `gpt-5.4-nano`), `NEXT_PUBLIC_SITE_URL` for canonical URLs (falls back to Vercel URLs, then localhost).
 - Assistant rate limit (12 req/min per IP) is an in-memory `Map`: per serverless instance and reset on cold start.
 - `public/cv/nicholas-fortune-cv.pdf` is NOT generated: print the HTML to A4, no headers/footers, background graphics on, and check for 2 pages with selectable text.
-- README "Project Structure" is outdated (missing `api/`, section folders, `assistantTraining.ts`).
+- Claims about LioJastip are public-only (IMBEX launch, features, the user-provided 4 months vs 3 weeks); no commit counts or internal metrics.
 - `<body suppressHydrationWarning>` is intentional (browser-extension attribute mismatches).

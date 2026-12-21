@@ -3,7 +3,6 @@ import {
   achievements,
   cvFiles,
   experiences,
-  heroStats,
   profileLinks,
   projects,
   stackGroups,
@@ -305,8 +304,7 @@ function buildPortfolioContext() {
       location: "Tangerang, Indonesia",
       headline: "Full Stack Engineer",
       summary:
-        "Full Stack Engineer currently working as Frontend Engineer at Lion Parcel on sender-dashboard UI, selected Vue SPA-to-Nuxt SSR menu migration, SPA shipment flows, Midtrans payment integration, and an ongoing React Jastip revamp. Broader experience includes CRM, real-time, mobile, backend API, and enterprise systems; uses agentic coding and Jira workflows.",
-      heroStats: heroStats.map(([value, label]) => `${value} ${label}`),
+        "Full Stack Engineer currently working as Frontend Engineer at Lion Parcel. Worked on the LioJastip revamp (React/TypeScript): estimated at about 4 months, the core revamp was delivered in about 3 weeks using agentic coding, AI utilization and deep code review, and launched publicly at IMBEX 2026 (27-29 November 2026, JICC Senayan, Jakarta). Also builds the Lion Parcel Nuxt 3 SSR website and sender dashboard: selected-menu migration from the Vue SPA, payment history, claims, Malaysia site and Midtrans payments. Broader experience includes CRM, real-time, mobile, backend API and enterprise systems. Actively learning agentic workflows and AI utilization. Open to remote, hybrid and onsite roles. Wrote a public write-up on the LioJastip workflow at /writing/shipping-liojastip-with-coding-agents.",
       experiences,
       projects,
       stackGroups,
@@ -399,7 +397,7 @@ function formatStackAnswer(question: string, stackSummary: string[]) {
   const strongestStacks = [
     "TypeScript for safer frontend/backend contracts.",
     "Vue SPA and Nuxt 3 SSR for sender dashboards, selected-menu migration, shipment flows, and localized website UI.",
-    "React/TypeScript/Vite with TanStack Router/Query, Zustand, Tailwind, and Vitest in the ongoing Jastip revamp.",
+    "React/TypeScript/Vite with TanStack Router/Query, Zustand, Tailwind, and Vitest in the LioJastip revamp, launched at IMBEX 2026.",
     "React/Next.js and Vue for CRM, admin, dashboard, and enterprise frontend work.",
     "Node.js/Express, NestJS, and Golang for APIs and backend services.",
     "PostgreSQL, GCP, SSE, Socket, and Firebase for data, cloud, and real-time flows.",
@@ -420,7 +418,7 @@ function formatProjectAnswer(question: string, coreProjects: string[]) {
     return `${relevantProject.name} is a ${relevantProject.type}. ${relevantProject.description}\n\nStack: ${relevantProject.stack.join(", ")}.`;
   }
 
-  return `Main projects on Nicholas' portfolio:\n${formatList(coreProjects)}\n\nThe work spans sender dashboards, partial Vue-to-Nuxt migration, an ongoing React Jastip revamp, CRM, real estate operations, payment/material tracking, mobile inspection, chat CRM, and enterprise micro-frontends.`;
+  return `Main projects on Nicholas' portfolio:\n${formatList(coreProjects)}\n\nThe work spans the LioJastip revamp (launched at IMBEX 2026), sender dashboards, partial Vue-to-Nuxt migration, CRM, real estate operations, payment/material tracking, mobile inspection, chat CRM, and enterprise micro-frontends.`;
 }
 
 function formatWebsiteStructureAnswer() {
@@ -483,7 +481,7 @@ function getLocalIntents(): FaqIntent[] {
       ],
       answer: () => ({
         answer:
-          `Nicholas Fortune is a Full Stack Engineer from Tangerang, Indonesia, currently working as ${currentRole.role} at ${currentRole.company}. His Lion Parcel work includes sender-dashboard UI, selected Vue-to-Nuxt menu migration, existing shipment flows, Midtrans payment integration, and an ongoing React Jastip revamp.\n\nHis broader career spans CRM, real-time systems, mobile apps, backend APIs, micro-frontends, and lead full-stack roles at Amani Group Indonesia and HappyHomes.`,
+          `Nicholas Fortune is a Full Stack Engineer from Tangerang, Indonesia, currently working as ${currentRole.role} at ${currentRole.company}. His Lion Parcel work includes the LioJastip revamp (estimated at about 4 months, delivered in about 3 weeks, launched at IMBEX 2026), sender-dashboard UI, selected Vue-to-Nuxt menu migration, shipment flows and Midtrans payment integration.\n\nHis broader career spans CRM, real-time systems, mobile apps, backend APIs, micro-frontends, and lead full-stack roles at Amani Group Indonesia and HappyHomes.`,
         actions: getSuggestedActions("contact"),
       }),
     },
@@ -503,7 +501,7 @@ function getLocalIntents(): FaqIntent[] {
         "pekerjaan",
       ],
       answer: () => ({
-        answer: `Nicholas' recent experience:\n${formatList(recentExperience)}\n\nHis work spans sender dashboards, selected-menu Vue-to-Nuxt migration, shipment/payment flows, an ongoing React Jastip revamp, CRM, real estate operations, mobile QC, and enterprise micro-frontends.`,
+        answer: `Nicholas' recent experience:\n${formatList(recentExperience)}\n\nHis work spans the LioJastip revamp launched at IMBEX 2026, sender dashboards, selected-menu Vue-to-Nuxt migration, shipment/payment flows, CRM, real estate operations, mobile QC, and enterprise micro-frontends.`,
         actions: [
           { label: "Lihat LinkedIn", href: profileLinks.linkedin, external: true },
           { label: "Download CV", href: cvFiles.pdf, download: true },
