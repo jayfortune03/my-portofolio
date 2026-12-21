@@ -8,7 +8,7 @@ const ALLOWED_EXACT_PATHS = new Set([
   "/twitter-image",
 ]);
 
-const ALLOWED_PREFIXES = ["/api/", "/_next/", "/cv/", "/certificates/"];
+const ALLOWED_PREFIXES = ["/api/", "/_next/", "/cv/", "/certificates/", "/projects/", "/writing/"];
 
 function isAllowedPath(pathname: string) {
   return (

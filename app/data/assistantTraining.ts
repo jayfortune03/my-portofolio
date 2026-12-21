@@ -42,22 +42,32 @@ export const websiteStructure: WebsiteStructure = {
     "web ini pakai apa",
   ],
   summary:
-    "This portfolio is a single-page Next.js application with themed sections, a responsive layout, an interactive project scene, and an OpenAI-backed portfolio Q&A assistant with local fallback.",
+    "This portfolio is a Next.js App Router site with a home page, one case-study page per project under /projects, a scroll-driven 3D career journey, light and dark themes, and an OpenAI-backed portfolio Q&A assistant with local fallback.",
   sections: [
     {
       name: "Home",
       purpose:
-        "Introduces Nicholas as a Full Stack Engineer and shows the primary project/journey calls to action.",
+        "Introduces Nicholas as a Full Stack Engineer and shows his latest delivery: the LioJastip revamp, estimated at about 4 months, delivered in about 3 weeks and launched at IMBEX 2026.",
+    },
+    {
+      name: "Work",
+      purpose:
+        "Features the two Lion Parcel projects (LioJastip and lionparcel.com & Sender Dashboard) with their product flows.",
     },
     {
       name: "Journey",
       purpose:
-        "Shows work history and progression through production systems.",
+        "A scroll-driven 3D route of career stops from 2021 to the IMBEX 2026 launch, with a 2D timeline on mobile and reduced-motion devices.",
     },
     {
       name: "Projects",
       purpose:
-        "Highlights selected builds across sender dashboards, website migration, an ongoing Jastip revamp, CRM, real estate operations, mobile QC, chat, and enterprise modules.",
+        "A filterable list of every project, each linking to its own case-study page with the problem, what Nicholas built, outcomes and stack.",
+    },
+    {
+      name: "How I work",
+      purpose:
+        "Explains Nicholas's agentic delivery workflow: ticket and acceptance criteria first, code mapping with GitNexus and Serena, building with coding agents, deep review and QA handover.",
     },
     {
       name: "Stack",
@@ -80,8 +90,8 @@ export const websiteStructure: WebsiteStructure = {
     "React",
     "TypeScript",
     "Tailwind CSS",
-    "Material UI",
-    "MUI Icons",
+    "shadcn/ui with Radix primitives",
+    "Lucide icons",
     "Framer Motion",
     "Three.js with React Three Fiber and Drei",
     "OpenAI Responses API via a server route",
@@ -90,7 +100,9 @@ export const websiteStructure: WebsiteStructure = {
     "Portfolio content lives in shared data modules so page sections and the assistant can reuse the same source of truth.",
     "The OpenAI API key stays server-side in /api/assistant and is never exposed to the browser.",
     "The assistant falls back to local trained answers if OpenAI is unavailable or not configured.",
-    "The 3D scene is dynamically imported and falls back to a lighter visual for small or low-resource devices.",
+    "Sections are server-rendered; only interactive parts (header, journey, project filter, assistant) ship client JavaScript.",
+    "The 3D journey is dynamically imported only on capable desktops when the section nears the viewport, and falls back to a 2D timeline on mobile, low-resource or reduced-motion devices.",
+    "Each project has a statically generated case-study page with its own metadata, JSON-LD and sitemap entry.",
   ],
   optimizations: [
     "Client bundle stays smaller because assistant training data is handled by the server route.",
@@ -108,7 +120,7 @@ export const stackKnowledge: StackKnowledge[] = [
     explanation:
       "Nicholas uses agentic coding and Jira-based workflows in his engineering work. This describes his development process, not ownership of an AI model or NLP system.",
     usedFor: ["AI-assisted coding", "Jira-based task tracking and engineering workflow"],
-    usedInProjects: ["Lion Parcel Sender Dashboard & Website", "Lion Parcel Jastip App Revamp"],
+    usedInProjects: ["lionparcel.com & Sender Dashboard", "LioJastip"],
   },
   {
     name: "React",
@@ -121,7 +133,7 @@ export const stackKnowledge: StackKnowledge[] = [
       "Component-based frontend architecture",
       "Stateful operational workflows",
     ],
-    usedInProjects: ["Lion Parcel Jastip App Revamp", "HappyHomes CRM"],
+    usedInProjects: ["LioJastip", "HappyHomes CRM"],
   },
   {
     name: "Next.js",
@@ -159,7 +171,7 @@ export const stackKnowledge: StackKnowledge[] = [
       "Responsive Malaysia shipping rates and API-backed banners",
       "Customer-support integration work",
     ],
-    usedInProjects: ["Lion Parcel Sender Dashboard & Website"],
+    usedInProjects: ["lionparcel.com & Sender Dashboard"],
   },
   {
     name: "Vue.js",
@@ -176,7 +188,7 @@ export const stackKnowledge: StackKnowledge[] = [
     usedInProjects: [
       "Marketa Chat",
       "AP2T / ACMT / RTR",
-      "Lion Parcel Sender Dashboard & Website",
+      "lionparcel.com & Sender Dashboard",
     ],
   },
   {
@@ -191,8 +203,8 @@ export const stackKnowledge: StackKnowledge[] = [
       "Reducing runtime mistakes in multi-module apps",
     ],
     usedInProjects: [
-      "Lion Parcel Sender Dashboard & Website",
-      "Lion Parcel Jastip App Revamp",
+      "lionparcel.com & Sender Dashboard",
+      "LioJastip",
       "Real Estate Management",
       "Amani Supplier",
       "QC Mobile",
@@ -326,13 +338,14 @@ export const stackKnowledge: StackKnowledge[] = [
 
 export const projectTraining: ProjectTraining[] = [
   {
-    name: "Lion Parcel Jastip App Revamp",
+    name: "LioJastip",
     aliases: ["jastip", "jastip app", "jastip revamp", "lion parcel jastip"],
     summary:
-      "An ongoing Lion Parcel Jastip application revamp using React, TypeScript, and Vite; this is work in progress, not a completed or shipped revamp.",
+      "A React, TypeScript and Vite revamp of LioJastip, Lion Parcel's order, billing and shipping app for jastip sellers. Estimated at about 4 months, the core revamp was delivered in about 3 weeks using agentic coding, AI utilization and deep code review, and LioJastip launched publicly at IMBEX 2026 (27-29 November 2026, JICC Senayan, Jakarta).",
     domain: "Jastip application frontend",
     responsibilities: [
-      "Contributing to the ongoing Jastip frontend revamp in React and TypeScript.",
+      "Frontend engineer on the revamp in React and TypeScript, working with a team.",
+      "Built the frontend for the AI chat-to-order flow (paste a WhatsApp chat, review and fix parsed items), order management v2, billing with down payment, installment and settlement, payment-status sync, thermal shipping-label preview and PDF export, map-based addresses and a WebView session mode.",
       "Building UI within the application's routing, server-state, and client-state patterns.",
     ],
     stackRole: [
@@ -341,11 +354,11 @@ export const projectTraining: ProjectTraining[] = [
       "Tailwind CSS for styling and Vitest for unit-test tooling.",
     ],
     highlights: [
-      "Represents ongoing React frontend work alongside Lion Parcel's Vue/Nuxt applications, without implying sole ownership or release status.",
+      "Delivered in about 3 weeks against a 4-month estimate and launched at IMBEX 2026. Nicholas did frontend work on the seller app and the buyer checkout, plus some backend work on the WhatsApp group service (NLP context expansion, configurable NLP endpoint, per-group AI rollout); he did not build the AI model itself.",
     ],
   },
   {
-    name: "Lion Parcel Sender Dashboard & Website",
+    name: "lionparcel.com & Sender Dashboard",
     aliases: [
       "Lion Parcel Public Website SSR",
       "sender dashboard",
@@ -556,6 +569,6 @@ export const assistantTrainingRules = [
   "If a visitor asks for a comparison, compare using project evidence instead of generic opinions.",
   "If the answer is not supported by portfolio data, say the portfolio does not include that detail and suggest contacting Nicholas.",
   "Do not infer deployment, release status, ownership, performance or SEO impact, or traffic and conversion metrics from implementation or test evidence.",
-  "Nicholas's official Lion Parcel title is Frontend Engineer. Describe selected-menu migration as partial and the Jastip revamp as ongoing; do not imply backend or NLP ownership from payment or chatbot integrations.",
+  "Nicholas's official Lion Parcel title is Frontend Engineer. Describe selected-menu migration as partial. The LioJastip revamp launched at IMBEX 2026 and was delivered in about 3 weeks against a 4-month estimate; describe Nicholas as a frontend engineer on a team who also contributed some backend work, and do not claim he built or owns the AI model. Personal projects (Motor Care, PocketFlow, TugasHub) are personal MVPs, not company products.",
   "Keep tone concise, practical, and recruiter-friendly.",
 ];
